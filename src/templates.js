@@ -154,7 +154,9 @@ function secEducation({ t, home }) {
 
 function secActivities({ t, home }) {
   const a = t.activities;
-  const items = [...a.achievements, ...a.extra].map((i) => `
+  // Oldest first: 2018 → 2019 → 2026 (owner request). The year is the first 4 digits of meta.
+  const year = (i) => parseInt(String(i.meta).match(/\d{4}/), 10) || 0;
+  const items = [...a.achievements, ...a.extra].sort((x, y) => year(x) - year(y)).map((i) => `
         <li class="reveal"><p class="yr">${esc(i.meta)}</p><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></li>`).join('');
   const hobbies = a.hobbies.map((h, i) => `<li>${hobbyIcons[i % hobbyIcons.length]}<span>${esc(h)}</span></li>`).join('');
   const body = `
