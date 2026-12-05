@@ -1,0 +1,25 @@
+%% Sequence diagram: visitor switches language and later returns to the root URL
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant S as InfinityFree (static files, HTTPS)
+    participant LS as localStorage
+
+    V->>B: Opens https://<site>/en/projects.html
+    B->>S: GET /en/projects.html
+    S-->>B: 200 HTML (lang="en", UTF-8)
+    V->>B: Clicks "ҚАЗ" in language switcher
+    B->>LS: setItem("lang", "kk") (wrapped in try/catch)
+    B->>S: GET /kk/projects.html (same page, other language)
+    S-->>B: 200 HTML (lang="kk")
+    Note over V,B: Visitor leaves and comes back later
+    V->>B: Opens https://<site>/
+    B->>S: GET /index.html (root chooser)
+    S-->>B: 200 HTML with chooser links
+    B->>LS: getItem("lang")
+    alt saved language exists
+        LS-->>B: "kk"
+        B->>S: GET /kk/index.html
+    else nothing saved / JS disabled
+        B-->>V: Shows ҚАЗ / РУС / ENG chooser links
+    end

@@ -1,0 +1,63 @@
+%% Class / component diagram: build-time generator and run-time scripts
+classDiagram
+    direction LR
+    class ContentFile {
+      <<JSON: content/kk.json, ru.json, en.json>>
+      +lang: string
+      +meta: title, description per page
+      +nav: labels
+      +pages: section texts
+      +ui: buttons, validation messages
+    }
+    class SiteConfig {
+      <<content/site.json>>
+      +languages: kk, ru, en
+      +pages: slug list
+      +contacts: email, linkedin, github
+      +projects: urls
+    }
+    class Builder {
+      <<build.js, Node built-ins only>>
+      +loadContent()
+      +validateKeys() : missing translation = build error
+      +renderPage(lang, slug)
+      +renderRoot()
+      +render404()
+      +copyAssets()
+    }
+    class Templates {
+      <<src/templates.js>>
+      +layout(page, lang)
+      +header() nav + language switcher
+      +footer()
+      +pageBody(slug)
+    }
+    class StaticPage {
+      <<dist/lang/slug.html>>
+      +html lang
+      +title, meta description
+      +hreflang alternates
+    }
+    class MainScript {
+      <<assets/main.js>>
+      +rememberLanguage()
+      +toggleMobileMenu()
+      +revealOnScroll() respects reduced motion
+    }
+    class ContactForm {
+      <<assets/main.js>>
+      +validate() translated messages
+      +openMailDraft() mailto, no server
+    }
+    class Stylesheet {
+      <<assets/styles.css>>
+      +CSS custom properties
+      +mobile-first media queries
+    }
+    ContentFile "3" --> Builder : read
+    SiteConfig --> Builder : read
+    Builder --> Templates : uses
+    Builder "1" --> "20" StaticPage : generates (18 + root + 404)
+    StaticPage --> MainScript : loads
+    StaticPage --> Stylesheet : links
+    MainScript --> ContactForm : contains

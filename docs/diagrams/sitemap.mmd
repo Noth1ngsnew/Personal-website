@@ -1,0 +1,14 @@
+%% Sitemap - same structure in every language (/kk/, /ru/, /en/)
+flowchart TD
+    R["/ (root)<br/>language chooser + redirect"] --> KK["/kk/"]
+    R --> RU["/ru/"]
+    R --> EN["/en/"]
+    EN --> H["Home<br/>index.html"]
+    H --> E["Education &amp; subjects<br/>education.html"]
+    H --> A["Activities &amp; achievements<br/>activities.html"]
+    H --> P["Projects<br/>projects.html"]
+    H --> F["Future plans<br/>plans.html"]
+    H --> C["Contact &amp; privacy<br/>contact.html"]
+    R -.-> N["404.html<br/>(three languages)"]
+    KK -.same 6 pages.-> H
+    RU -.same 6 pages.-> H

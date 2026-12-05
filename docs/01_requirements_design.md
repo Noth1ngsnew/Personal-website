@@ -1,0 +1,304 @@
+# TSIS #01 — Vibe-Coded Personal Website
+**Student:** Skabekov Danial · Information Systems, 3rd year, KBTU
+**Part A:** Requirements (T1), Content & ethics (T2), Design & UML (T3)
+**Status:** Draft v1 — 05.12.2026
+
+---
+
+## 1. Requirements baseline (T1)
+
+### 1.1 Target audience and user goals
+
+| Audience | Goal on the site |
+|---|---|
+| Master's admissions committees (abroad) | Understand education, subjects, projects and motivation quickly, in English |
+| Recruiters / internship mentors | See skills, real project repositories and a professional contact |
+| KBTU teachers and classmates | Check education, activities, projects; read in Kazakh or Russian |
+| Family and acquaintances in Kazakhstan | Read about interests and achievements in Kazakh or Russian |
+
+### 1.2 Scope
+
+**In scope:** a static, three-language (Kazakh, Russian, English) personal website with 6 main pages per language — Home, Education & subjects, Activities & achievements, Projects, Future plans, Contact & privacy — plus a root language chooser and a 404 page. Hosted on a free InfinityFree subdomain over HTTPS.
+
+**Exclusions (not built):** login/authentication, database, private photo area, blog/CMS, comments, analytics or tracking, paid domain or hosting, server-side email sending.
+
+### 1.3 Constraints
+- Deadline: complete and submitted on 06.12.2026 23:59 (work planned for 05.12.2026).
+- Free tools only: InfinityFree free hosting + subdomain, GitHub, free AI assistant usage. No purchases.
+- InfinityFree free plan: static files + PHP, no SSH, outbound mail restricted, a browser security check (JavaScript cookie) on first visit.
+- No personal identifiers published (see §2.2).
+- Every claim on the site must be true and checked by the student.
+
+### 1.4 Risks
+
+| ID | Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|---|
+| R-01 | AI generates fabricated achievements or project details | High | High | Content comes only from content JSON written/checked by the student; review every page against §2.1 |
+| R-02 | Incorrect or machine-sounding Kazakh/Russian translation | Medium | High | Student (fluent in Kazakh and Russian) reviews every string; build fails on missing keys |
+| R-03 | SSL certificate on InfinityFree not ready in time | Medium | High | Create account early; HTTPS redirect enabled only after the certificate is active |
+| R-04 | Deadline overrun (one-day schedule) | High | High | Timeboxed plan; MVP first (iteration 1), polish second (iteration 2) |
+| R-05 | Oversharing personal data | Medium | High | Public/private/omitted classification (§2.2) and pre-launch privacy check (test TC-13) |
+| R-06 | Hosting downtime / account suspension | Low | Medium | Source in GitHub + release tag; dist folder re-uploadable in minutes |
+
+### 1.5 Functional requirements
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-01 | The Home page shows the student's name, a short introduction (university, major, year) and links to every main section. | Must |
+| FR-02 | The Education page shows KBTU, the Information Systems major, the current year (3rd) and the previous school: Sherkhan Murtaza School-Gymnasium, Taraz. | Must |
+| FR-03 | The Education page lists completed subjects (ADS, Calculus 1 & 2, Principles of Programming 1 & 2, Databases, Intro to Machine Learning) with a short, accurate description of each. No grades. | Must |
+| FR-04 | The Activities page shows hobbies, achievements (Decentrathon 6.0 participation with the team project Qazaq Loc QA; winner of the city Pushkin poetry recitation competition, 2019, 6th grade) and extracurricular activity (supporting role in the short film "Second", 2018). | Must |
+| FR-05 | The Projects page shows Librarium and AlmaPass with a description, tech stack, team/individual note and a link to the public GitHub repository. | Must |
+| FR-06 | The Plans page shows future plans: a master's degree abroad and an IELTS target score of 7.5. | Must |
+| FR-07 | The Contact page shows the KBTU e-mail, LinkedIn and GitHub links and a short privacy statement. | Must |
+| FR-08 | Every page has a language switcher (ҚАЗ / РУС / ENG) that opens the **same page** in the chosen language. | Must |
+| FR-09 | The root URL sends a returning visitor to the last chosen language; without a saved choice (or without JavaScript) it shows a three-language chooser. | Should |
+| FR-10 | The Contact page has a message form (name, message) that validates input, shows validation messages in the page language and opens a pre-filled e-mail draft (mailto); nothing is sent to or stored on a server. | Should |
+| FR-11 | Every page has the same main navigation with the current page highlighted; on narrow screens the menu collapses behind a menu button. | Must |
+| FR-12 | Unknown URLs show a 404 page with text in all three languages and links to each language's Home page. | Should |
+
+### 1.6 Non-functional requirements
+
+| ID | Category | Requirement (measurable) |
+|---|---|---|
+| NFR-01 | Responsiveness | Layout works from 320 px to 1920 px wide with no horizontal scrolling; tested at 360 px, 768 px and 1366 px. |
+| NFR-02 | Usability | Any main page is reachable in one click from any other page; switching language takes one click and keeps the current page. |
+| NFR-03 | Accessibility | WCAG 2.1 AA basics: text contrast ≥ 4.5:1, all controls keyboard-reachable with visible focus, "skip to content" link, alt text on images, correct `lang` attribute, animations disabled under `prefers-reduced-motion`. Lighthouse Accessibility ≥ 95. |
+| NFR-04 | Privacy | No phone number, home address, date of birth, ID numbers, grades or documents; no cookies set by the site, no analytics or third-party trackers. |
+| NFR-05 | Security | Site served only over HTTPS (HTTP → HTTPS redirect); no secrets in the repository; no server-side processing of visitor input; no third-party runtime scripts; basic security headers (nosniff, referrer policy) where the host allows. |
+| NFR-06 | Performance | No external fonts or frameworks; each page under 150 KB transferred (excluding the host's security check); Lighthouse Performance ≥ 90 (local build, mobile). |
+| NFR-07 | Maintainability | All text lives in `content/*.json`, separate from templates and CSS; one command (`node build.js`) regenerates the site; a missing translation key stops the build. README and AGENTS.md document the workflow. |
+| NFR-08 | Compatibility & encoding | Works in current Chrome, Firefox, Edge and mobile Chrome/Safari; all pages UTF-8 so Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) display correctly on the deployed site. |
+
+### 1.7 User stories and acceptance criteria
+
+**US-01 — First impression.** *As an admissions reader, I want to see who Danial is and where he studies in a few seconds, so that I can decide whether to read further.*
+- **AC-01** Given I open the Home page, When it loads, Then I see the name, "KBTU", "Information Systems, 3rd year" and links to all five other pages.
+- **AC-02** Given I am on the Home page, When I open Education, Then I see KBTU, the major, the year, the previous school and the list of completed subjects with descriptions.
+
+**US-02 — Language switching.** *As a Kazakh-, Russian- or English-speaking visitor, I want to switch language on any page, so that I can read everything in my language without getting lost.*
+- **AC-03** Given I am on any page in one language, When I click another language in the switcher, Then the same page opens in that language with translated navigation, headings, buttons, page title and meta description.
+- **AC-04** Given I previously chose a language, When I open the root URL again, Then I am taken to the Home page in that language.
+
+**US-03 — Mobile visit.** *As a visitor on a phone, I want a readable layout and an easy menu, so that I can browse comfortably.*
+- **AC-05** Given a 360 px-wide screen, When I open any page, Then there is no horizontal scrolling, text is readable without zoom, and the menu button opens a menu with all pages and the language switcher.
+
+**US-04 — Projects.** *As a recruiter, I want to see real projects with their tech stack and code, so that I can judge practical skills.*
+- **AC-06** Given I open Projects, When I read a project card, Then I see a description, tech stack, whether it was a team or individual project, and a GitHub link that opens the correct repository in a new tab.
+
+**US-05 — Contact without oversharing.** *As a visitor, I want to contact Danial easily, so that I can send an offer or question — while he does not have to expose a phone number.*
+- **AC-07** Given I am on Contact, When I press Send with an empty name or a message shorter than 10 characters, Then a validation message in the page language appears next to the field and no e-mail draft opens.
+- **AC-08** Given valid name and message, When I press Send, Then my e-mail app opens a draft to d_skabekov@kbtu.kz with the subject and my message filled in.
+- **AC-09** Given I am on Contact, Then I see a privacy statement explaining what the site does not publish and that it collects no data.
+
+**US-06 — Accessible navigation.** *As a keyboard or screen-reader user, I want to navigate the site without a mouse, so that I can use it fully.*
+- **AC-10** Given I use only the keyboard, When I press Tab from the top of a page, Then the first focus is a "Skip to content" link, focus is always visible and every link, button and form field is reachable.
+- **AC-11** Given a screen reader, Then every page has a unique descriptive title, the correct `lang` attribute, one `h1`, and meaningful alt text for every non-decorative image.
+
+**US-07 — Interests and plans.** *As a reader, I want to learn about Danial's interests, achievements and plans, so that I understand him beyond grades.*
+- **AC-12** Given I open Activities, Then I see the hobbies, both achievements and the short film "Second".
+- **AC-13** Given I open Plans, Then I see the master's-abroad goal and the IELTS 7.5 target.
+
+**US-08 — Broken link.** *As a visitor who followed a wrong link, I want a helpful error page, so that I am not stuck.*
+- **AC-14** Given I open a URL that does not exist, Then a 404 page in three languages appears with links to each language's Home page.
+
+### 1.8 Prioritized backlog and iterations
+
+| # | Item | Covers | Priority | Iteration |
+|---|---|---|---|---|
+| B-01 | Requirements, stories, privacy classification | T1, T2 | Must | 1 |
+| B-02 | Sitemap, wireframes, UML, architecture | T3 | Must | 1 |
+| B-03 | AI-generated first version: build script, templates, CSS, EN content | FR-01–07, FR-11 | Must | 1 |
+| B-04 | Kazakh and Russian content + language switcher | FR-08, NFR-08 | Must | 1 |
+| B-05 | First deployment to InfinityFree, HTTPS check | NFR-05 | Must | 1 |
+| B-06 | Contact form with translated validation (mailto) | FR-10 | Should | 2 |
+| B-07 | Root language memory, 404 page | FR-09, FR-12 | Should | 2 |
+| B-08 | Accessibility and responsive fixes from testing | NFR-01, NFR-03 | Must | 2 |
+| B-09 | Agentic code review and corrections | T7 | Must | 2 |
+| B-10 | Animations (reveal on scroll, reduced-motion safe) | — | Could | 2 |
+| B-11 | Final deployment, release tag, reflection | T8 | Must | 2 |
+| B-12 | Additional language (e.g. Turkish) | — | Won't (this release) | — |
+
+**Iteration 1** (MVP): B-01 … B-05 → ends at Checkpoint #03 (prototype).
+**Iteration 2** (quality & launch): B-06 … B-11 → ends at Checkpoint #05 (launch).
+
+**Checkpoint log** (fill in what actually happened):
+
+| Checkpoint | Date | Feedback / findings | What changed afterwards |
+|---|---|---|---|
+| #01 Requirements | 05.12.2026 | _to fill_ | _to fill_ |
+| #02 Design | 05.12.2026 | _to fill_ | _to fill_ |
+| #03 Prototype | 05.12.2026 | _to fill_ | _to fill_ |
+| #04 Quality | 05.12.2026 | _to fill_ | _to fill_ |
+| #05 Launch | 05.12.2026 | _to fill_ | _to fill_ |
+
+---
+
+## 2. Content, privacy and ethics (T2)
+
+### 2.1 Content inventory
+
+| Item | Page | KK | RU | EN | Source / owner |
+|---|---|---|---|---|---|
+| Name, intro text | Home | ✔ | ✔ | ✔ | Written by Danial |
+| KBTU, Information Systems, 3rd year | Education | ✔ | ✔ | ✔ | Danial (own facts) |
+| Sherkhan Murtaza School-Gymnasium, Taraz | Education | ✔ | ✔ | ✔ | Danial (own facts) |
+| 7 completed subjects + descriptions | Education | ✔ | ✔ | ✔ | Danial; descriptions checked against KBTU syllabi |
+| Hobbies (FC Barcelona matches, algorithmic problems, cinema, reading) | Activities | ✔ | ✔ | ✔ | Danial |
+| Achievement: Decentrathon 6.0 participant (2026), team project Qazaq Loc QA; own role: verifying the Kazakh translation | Activities | ✔ | ✔ | ✔ | Danial; teammates not named |
+| Achievement: winner, city Pushkin poetry recitation competition (2019, 6th grade) | Activities | ✔ | ✔ | ✔ | Danial |
+| Extracurricular: supporting role, short film "Second" (2018) | Activities | ✔ | ✔ | ✔ | Danial (no link, film stills or crew names — not cleared for publishing) |
+| Librarium project (team) | Projects | ✔ | ✔ | ✔ | Danial + teammates; public repo github.com/Noth1ngsnew/Librarium |
+| AlmaPass project | Projects | ✔ | ✔ | ✔ | Danial; public repo github.com/Noth1ngsnew/AlmaPass |
+| Master's abroad, IELTS 7.5 target | Plans | ✔ | ✔ | ✔ | Danial |
+| KBTU e-mail, LinkedIn, GitHub | Contact | ✔ | ✔ | ✔ | Danial's own public accounts |
+| Privacy statement | Contact | ✔ | ✔ | ✔ | Written for this site |
+| Icons (GitHub, LinkedIn, e-mail, menu) | All | — | — | — | Simple inline SVG drawn for this project; no logos copied |
+| Favicon "DS" monogram | All | — | — | — | Created for this project |
+| Fonts | All | — | — | — | System fonts of the visitor's device (nothing downloaded) |
+| Photographs | — | — | — | — | **None used** in this release |
+
+No photographs, certificates or third-party images are published, so no external ownership needs clearing. FC Barcelona is mentioned only by name; no club logo is used.
+
+### 2.2 Classification of personal details
+
+| Detail | Classification | Reason |
+|---|---|---|
+| Full name, university, major, year | Public | Needed for the assignment's purpose |
+| Previous school name and city | Public | Required content; city level only |
+| Completed subjects (names, descriptions) | Public | Required content |
+| Grades, GPA, transcripts | **Omitted** | Forbidden by the brief; sensitive |
+| Hobbies, achievements, film role | Public | Chosen by the student |
+| KBTU e-mail, LinkedIn, GitHub | Public | Professional contact channels |
+| Phone number, Telegram, Instagram | **Private** | Not needed; spam/abuse risk |
+| Home address, date of birth, IIN, student ID | **Private** | Identity-theft risk; forbidden by the brief |
+| Personal photos | **Omitted** | Not required; avoids face-data exposure |
+| Names of Librarium / Decentrathon teammates, film crew; link to the film | **Omitted** | Other people — no permission requested; projects described as "team project" instead |
+| Certificates / diplomas (scans) | **Omitted** | Contain IDs and signatures |
+
+**Permission for other people:** the site names no other person and shows no one else's photo, so no permissions are needed. If teammates or crew are added later, written permission (e.g. a message) will be obtained first.
+
+### 2.3 Privacy and ethical risk assessment
+
+| Risk | What could go wrong | Control on this site |
+|---|---|---|
+| Oversharing | Phone, address or ID numbers enable spam, stalking or fraud | Classification table §2.2; only university e-mail published; pre-launch check TC-13 |
+| Copyright | Using logos, film stills, photos or templates without a licence | No external images; own inline SVG icons; all code written for this project; licences stated in README |
+| False claims | AI "improves" achievements (e.g. turning participation into a win) | Content only from the student's facts; every page read against §2.1; AI-proposed text not accepted without checking |
+| Bias in generated text | AI adds clichés, stereotypes or exaggerated self-praise; translations shift meaning or tone between languages | Student rewrites/approves all text; consistent terminology checked across KK/RU/EN |
+| Account security | Hosting, GitHub or e-mail account taken over → site defaced | Strong unique passwords and 2FA on GitHub and e-mail; no passwords in repo or submission; FTP credentials never committed |
+| Visitor privacy | Collecting messages or tracking visitors | No analytics, no cookies, no server-side form handling; the form only opens the visitor's own e-mail app |
+
+**Contact method:** university e-mail (d_skabekov@kbtu.kz) and professional profiles only. The contact form does not transmit or store any data.
+
+---
+
+## 3. Software design (T3)
+
+### 3.1 Sitemap
+Source: `docs/diagrams/sitemap.mmd`. The six main pages exist under `/kk/`, `/ru/` and `/en/` with identical file names, so switching language only replaces the language folder in the URL.
+
+```
+/  (root chooser)
+├── /kk/  ├── /ru/  ├── /en/
+│   ├── index.html        Home
+│   ├── education.html    Education & subjects
+│   ├── activities.html   Activities & achievements
+│   ├── projects.html     Projects
+│   ├── plans.html        Future plans
+│   └── contact.html      Contact & privacy
+└── 404.html  (three languages)
+```
+
+### 3.2 Low-fidelity wireframes
+
+**Desktop (≥ 900 px)**
+```
++--------------------------------------------------------------------+
+| [Skip to content]                                                  |
+| DS  Danial Skabekov    Home Education Activities Projects Plans    |
+|                        Contact                    [ҚАЗ|РУС|ENG]    |
++--------------------------------------------------------------------+
+|  H1  Page title                                                    |
+|  Short lead paragraph                                              |
+|                                                                    |
+|  +-------------------+  +-------------------+  +-----------------+ |
+|  | Card: heading     |  | Card: heading     |  | Card: heading   | |
+|  | text              |  | text              |  | text            | |
+|  | [link →]          |  | [link →]          |  | [link →]        | |
+|  +-------------------+  +-------------------+  +-----------------+ |
+|                                                                    |
++--------------------------------------------------------------------+
+| © 2026 Danial Skabekov · Privacy · GitHub · LinkedIn               |
++--------------------------------------------------------------------+
+```
+
+**Mobile (≤ 600 px)**
+```
++----------------------------+
+| DS Danial S.   [ENG] [☰]  |
++----------------------------+
+| (menu open:)               |
+|  Home                      |
+|  Education                 |
+|  Activities                |
+|  Projects                  |
+|  Plans                     |
+|  Contact                   |
+|  ҚАЗ | РУС | ENG           |
++----------------------------+
+| H1 Page title              |
+| Lead paragraph             |
+| +------------------------+ |
+| | Card (full width)      | |
+| +------------------------+ |
+| +------------------------+ |
+| | Card (full width)      | |
+| +------------------------+ |
++----------------------------+
+| Footer links               |
++----------------------------+
+```
+
+**Contact page body (both sizes):** contact links list → form (Name, Message, [Send]) with inline error text under each field → privacy statement.
+
+### 3.3 UML diagrams (editable Mermaid source)
+- **Sequence diagram** — language switching and returning visitor: `docs/diagrams/sequence-language-switch.mmd`
+- **Class / component diagram** — build-time generator and run-time scripts: `docs/diagrams/class-components.mmd`
+
+### 3.4 Architecture
+- **Type:** static website generated at build time. A small Node.js script (`build.js`, Node built-in modules only, no npm dependencies) reads text from `content/kk.json`, `content/ru.json`, `content/en.json` and settings from `content/site.json`, fills HTML templates (`src/templates.js`) and writes plain HTML files into `dist/`.
+- **Page / component structure:** one shared layout (header with navigation and language switcher, main, footer) + one body template per page. Repeated pieces (project card, subject card, contact link) are small template functions reused across languages.
+- **Navigation:** identical menu on every page, current page marked with `aria-current="page"`; on narrow screens a menu button (`aria-expanded`) toggles the menu. Without JavaScript the menu stays visible.
+- **Language switching:** each page links to the same file name in the other two language folders, with `hreflang` and `<link rel="alternate">`. A click also stores the choice in `localStorage` (in try/catch). The root page reads the stored choice and redirects; otherwise it shows the chooser.
+- **Storage:** no database and no server-side storage. Content is versioned in Git as JSON. The only client-side storage is the language preference.
+- **Deployment:** the contents of `dist/` are uploaded to `htdocs/` on InfinityFree via File Manager or FTP. `.htaccess` sets UTF-8, the 404 page, the HTTP→HTTPS redirect and basic security headers.
+
+### 3.5 Design decisions and trade-offs
+
+**DD-01 — Pre-rendered page per language instead of client-side translation.**
+*Alternative:* one set of pages that swaps text with JavaScript from a translations file.
+*Chosen because:* every language has its own URL, correct `<html lang>`, translated `<title>` and meta description; works without JavaScript; links can be shared in a specific language; faster first paint.
+*Trade-off:* 18 generated files and a build step; content changes need a rebuild and re-upload. Mitigated by one-command build and a key check that fails on missing translations.
+
+**DD-02 — mailto-based contact form instead of a PHP form that sends e-mail.**
+*Alternative:* PHP `mail()` or an SMTP library on InfinityFree.
+*Chosen because:* the free host restricts outgoing mail; no visitor data is stored or processed on the server; no SMTP password/secret is needed; no spam-bot endpoint to protect.
+*Trade-off:* the visitor needs an e-mail app or webmail handler; the site cannot confirm delivery. Mitigated by also showing the e-mail address as plain text with a copy-friendly link.
+
+**DD-03 — Plain CSS with custom properties and system fonts instead of a CSS framework.**
+*Alternative:* Bootstrap or Tailwind via CDN.
+*Chosen because:* tiny page weight, no third-party requests, no licence tracking for runtime code, system fonts reliably include Kazakh Cyrillic letters.
+*Trade-off:* more hand-written CSS; fewer ready-made components.
+
+### 3.6 Reuse and licences
+
+| Component | Use | Licence |
+|---|---|---|
+| Node.js runtime (build only) | Runs `build.js` | MIT (not shipped to visitors) |
+| Mermaid (diagram rendering, docs only) | Renders `.mmd` diagrams for the report | MIT |
+| Inline SVG icons | Drawn for this project | Project's MIT licence |
+| Website code (HTML/CSS/JS/build) | This repository | MIT |
+| Website text content | Personal content | © 2026 Danial Skabekov, all rights reserved |
+
+No third-party code or libraries are delivered to visitors.
