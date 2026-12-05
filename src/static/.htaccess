@@ -1,0 +1,35 @@
+# Apache configuration for InfinityFree (htdocs/.htaccess)
+
+# UTF-8 for every text file (Kazakh letters)
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .svg
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Basic security headers (skipped automatically if mod_headers is unavailable)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto:"
+</IfModule>
+
+# Cache static assets for a week
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 7 days"
+</IfModule>
+
+# --- Force HTTPS -----------------------------------------------------------
+# Uncomment ONLY after the SSL certificate is active for your subdomain,
+# otherwise visitors get a redirect to a non-working https:// address.
+# InfinityFree sits behind a proxy, so X-Forwarded-Proto is checked as well.
+#
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteCond %{HTTP:X-Forwarded-Proto} !https
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
