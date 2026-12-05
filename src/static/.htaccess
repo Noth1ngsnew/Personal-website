@@ -5,6 +5,7 @@ AddDefaultCharset UTF-8
 AddCharset UTF-8 .html .css .js .svg
 
 DirectoryIndex index.html
+Options -Indexes
 ErrorDocument 404 /404.html
 
 # Basic security headers (skipped automatically if mod_headers is unavailable)
@@ -24,12 +25,10 @@ ErrorDocument 404 /404.html
   ExpiresByType image/svg+xml "access plus 7 days"
 </IfModule>
 
-# --- Force HTTPS -----------------------------------------------------------
-# Uncomment ONLY after the SSL certificate is active for your subdomain,
-# otherwise visitors get a redirect to a non-working https:// address.
-# InfinityFree sits behind a proxy, so X-Forwarded-Proto is checked as well.
-#
-# RewriteEngine On
-# RewriteCond %{HTTPS} off
-# RewriteCond %{HTTP:X-Forwarded-Proto} !https
-# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# --- Force HTTPS (CR-01) ----------------------------------------------------
+# The free subdomain is covered by InfinityFree's system-wide certificate.
+# InfinityFree sits behind a proxy, so X-Forwarded-Proto is checked as well (no redirect loop).
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

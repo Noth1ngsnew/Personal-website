@@ -3,7 +3,7 @@
 Three-language (Kazakh / Russian / English) static personal website built for
 **Software Engineering — TSIS #01 "Vibe-Coded Personal Website"** (KBTU, 2026).
 
-- **Live site:** _https://YOUR-SUBDOMAIN — add after deployment_
+- **Live site:** https://danialskabekov.freedev.app
 - **Hosting:** InfinityFree free plan, free subdomain, HTTPS
 - **AI assistant used:** Claude (claude.ai), model Claude Opus 5.5 — see `docs/` and `03_AI_Evidence.pdf`
 
@@ -43,7 +43,7 @@ dist/             build output — upload its contents to htdocs/ (not committed
 node build.js                     # build into dist/ (Node 18+, no npm install needed)
 python3 -m http.server -d dist    # preview at http://localhost:8000
 python3 tests/smoke_test.py dist node_modules/axe-core/axe.min.js            # local tests
-python3 tests/smoke_test.py dist node_modules/axe-core/axe.min.js https://YOUR-SUBDOMAIN   # deployed site
+python3 tests/smoke_test.py dist node_modules/axe-core/axe.min.js https://danialskabekov.freedev.app   # deployed site
 ```
 
 The build **stops** if any language is missing a key, has a different number of list
@@ -55,9 +55,8 @@ items than `en.json`, or has an empty translation.
 2. InfinityFree dashboard → your account → **File Manager** → open `htdocs/`.
 3. Delete the host's default files (e.g. `index2.html`), then upload **the contents** of `dist/`
    (`index.html`, `404.html`, `.htaccess`, `assets/`, `kk/`, `ru/`, `en/`). Upload & Unzip with a zip of `dist/` is fastest.
-4. Dashboard → **SSL Certificates** → make sure the certificate for the subdomain is active.
-5. Then uncomment the four "Force HTTPS" lines in `htdocs/.htaccess` and check that
-   `http://` redirects to `https://`.
+4. HTTPS: free InfinityFree subdomains are covered by a system-wide certificate (no SSL request needed).
+5. `.htaccess` redirects `http://` to `https://`; check it after upload.
 6. Open the site on desktop and phone and run the tests against the public URL.
 
 ## Design decisions (summary)

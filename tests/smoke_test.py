@@ -10,7 +10,7 @@ base_url (optional) runs the same checks against the deployed site,
 e.g. https://yourname.freedev.app  — otherwise a local server serves dist/.
 """
 import asyncio, json, re, subprocess, sys, time, os
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, quote
 from playwright.async_api import async_playwright
 
 DIST = sys.argv[1] if len(sys.argv) > 1 else 'dist'
@@ -117,19 +117,20 @@ async def main():
                 form_bad.append(f'{l}: "{e1}" "{e2}" invalid={inv} focus={focused}')
         check('TC-07', 'Empty form shows translated errors, marks fields invalid, focuses first error', not form_bad, '; '.join(form_bad))
 
-        # TC-08: valid form builds a mailto draft and shows status
+        # TC-08: valid form opens a mailto draft — checks the link the script really builds (CR-04)
         await page.goto(f'{base}/en/contact.html')
         await page.fill('#cf-name', 'Test Visitor')
         await page.fill('#cf-message', 'Hello, this is a test message.')
-        mailto = await page.evaluate('''() => { const f=document.getElementById('contact-form');
-            return 'mailto:' + f.dataset.email + '?subject=' + encodeURIComponent(f.dataset.subject.replace('{name}','Test Visitor')); }''')
         try:
             await page.click('#contact-form button[type=submit]', timeout=3000)
         except Exception:
             pass  # the browser may try to hand the mailto: link to an e-mail app
-        status = await page.text_content('.status')
+        href = await page.get_attribute('#contact-form', 'data-last-href') or ''
+        status = await page.text_content('#contact-form .status')
         errs_hidden = await page.evaluate("document.getElementById('cf-name-err').hidden && document.getElementById('cf-message-err').hidden")
-        check('TC-08', 'Valid form: no errors, status message shown, draft to d_skabekov@kbtu.kz', errs_hidden and 'd_skabekov@kbtu.kz' in (status or '') and mailto.startswith('mailto:d_skabekov@kbtu.kz'), status or '')
+        expected = ('mailto:d_skabekov@kbtu.kz?subject=' + quote(content['en']['contact']['mailSubject'].replace('{name}', 'Test Visitor'), safe='')
+                    + '&body=' + quote('Hello, this is a test message.', safe=''))
+        check('TC-08', 'Valid form: no errors, status shown, real mailto link has address, encoded subject and body', errs_hidden and 'd_skabekov@kbtu.kz' in (status or '') and href.startswith(expected), href[:90])
 
         # TC-09: responsive — no horizontal scroll, mobile menu works
         overflow = []

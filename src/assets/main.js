@@ -83,16 +83,26 @@
     });
   }
 
-  // Hero line "I ___" cycles through the roles from the content file.
+  // Hero line "I ___" goes through the roles once and stops on the first one (CR-03, WCAG 2.2.2);
+  // it also pauses while hovered or focused.
   function initRoles() {
     var el = document.querySelector('.role-word');
     if (!el || reduce) return;
     var roles;
     try { roles = JSON.parse(el.getAttribute('data-roles')); } catch (e) { return; }
-    var i = 0;
-    setInterval(function () {
+    var i = 0, paused = false;
+    var line = el.parentNode;
+    ['mouseenter', 'focusin'].forEach(function (ev) { line.addEventListener(ev, function () { paused = true; }); });
+    ['mouseleave', 'focusout'].forEach(function (ev) { line.addEventListener(ev, function () { paused = false; }); });
+    var timer = setInterval(function () {
+      if (paused) return;
       el.classList.add('out');
-      setTimeout(function () { i = (i + 1) % roles.length; el.textContent = roles[i]; el.classList.remove('out'); }, 350);
+      setTimeout(function () {
+        i = (i + 1) % roles.length;
+        el.textContent = roles[i];
+        el.classList.remove('out');
+        if (i === 0) clearInterval(timer); // one full cycle, then stay
+      }, 350);
     }, 2600);
   }
 
@@ -106,6 +116,8 @@
         el.classList.add('in');
         io.unobserve(el);
         if (el.hasAttribute('data-count')) countUp(el);
+        var ring = el.querySelector && el.querySelector('.ring .fgc');
+        if (ring) ring.style.strokeDashoffset = ring.getAttribute('data-offset'); // CR-09
       });
     }, { threshold: 0.12 });
     each('.reveal, [data-count]', function (el) { io.observe(el); });
@@ -207,6 +219,7 @@
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(message.value.trim() + '\n\n— ' + name.value.trim());
       status.textContent = form.getAttribute('data-status');
+      form.setAttribute('data-last-href', href); // CR-04: lets the test check the real link
       window.location.href = href;
     });
   }
