@@ -95,11 +95,11 @@ function footer({ t, site }) {
 // ---------- sections (shared by Home and the inner pages) ----------
 // On Home each section gets an h2, intro and a link to its page; on its own page the page hero carries the h1.
 
-function sectionWrap({ id, title, intro, body, more, home }) {
+function sectionWrap({ id, title, intro, body, home }) {
   const headPart = home ? `<h2 id="h-${id}" class="reveal">${title}</h2><p class="intro reveal">${intro}</p>` : '';
   return `
   <section class="s" ${home ? `aria-labelledby="h-${id}"` : `aria-label="${title}"`}>
-    <div class="col">${headPart}${body}${home && more ? `<p class="more reveal"><a href="${id}.html">${more}</a></p>` : ''}</div>
+    <div class="col">${headPart}${body}</div>
   </section>`;
 }
 
@@ -120,7 +120,7 @@ function secProjects({ t, site, home }) {
         </div>
       </article>`;
   }).join('');
-  return sectionWrap({ id: 'projects', title: esc(t.nav.projects), intro: esc(p.lead), body: `<div class="proj">${cards}</div>`, more: esc(t.home.more.projects), home });
+  return sectionWrap({ id: 'projects', title: esc(t.nav.projects), intro: esc(p.lead), body: `<div class="proj">${cards}</div>`, home });
 }
 
 function secEducation({ t, home }) {
@@ -130,7 +130,6 @@ function secEducation({ t, home }) {
         <div><p class="small">${esc(e.nowLabel)}</p><${hl} class="etitle">${esc(e.university.name)}</${hl}><p>${esc(e.university.detail)}</p></div>
         <div><p class="small">${esc(e.schoolTitle)}</p><${hl} class="etitle">${esc(e.school.name)}</${hl}><p>${esc(e.school.detail)}</p></div>
       </div>`;
-  if (home) return sectionWrap({ id: 'education', title: esc(t.nav.education), intro: esc(e.lead), body: cards, more: esc(t.home.more.education), home });
   const groups = e.groups.map((g, i) => `
         <details${i === 0 ? ' open' : ''}><summary><span>${esc(g.title)}</span><span class="cnt">${g.items.length}</span></summary>
           <ul class="subj">${g.items.map((s) => `<li><h4>${esc(s.name)}</h4><p>${esc(s.text)}</p></li>`).join('')}</ul>
@@ -138,11 +137,11 @@ function secEducation({ t, home }) {
   const total = e.groups.reduce((n, g) => n + g.items.length, 0);
   const body = `${cards}
       <div class="acc reveal">
-        <h2 class="sub">${esc(e.subjectsTitle)} <span class="cnt">${total}</span></h2>
+        <${hl} class="sub">${esc(e.subjectsTitle)} <span class="cnt">${total}</span></${hl}>
         <p class="small">${esc(e.accHint)}</p>${groups}
       </div>
-      <div class="now reveal"><h2 class="sub">${esc(e.currentTitle)}</h2><ul>${e.current.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>`;
-  return sectionWrap({ id: 'education', title: esc(t.nav.education), body, home });
+      <div class="now reveal"><${hl} class="sub">${esc(e.currentTitle)}</${hl}><ul>${e.current.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>`;
+  return sectionWrap({ id: 'education', title: esc(t.nav.education), intro: esc(e.lead), body, home });
 }
 
 function secActivities({ t, home }) {
@@ -156,7 +155,7 @@ function secActivities({ t, home }) {
       </ol>
       <${home ? 'h3' : 'h2'} class="sub hob-title reveal">${esc(a.hobbiesLabel)}</${home ? 'h3' : 'h2'}>
       <ul class="hob reveal">${hobbies}</ul>`;
-  return sectionWrap({ id: 'activities', title: esc(t.nav.activities), intro: esc(a.lead), body, more: esc(t.home.more.activities), home });
+  return sectionWrap({ id: 'activities', title: esc(t.nav.activities), intro: esc(a.lead), body, home });
 }
 
 function secPlans({ t, home }) {
@@ -165,9 +164,9 @@ function secPlans({ t, home }) {
   const body = `
       <div class="next reveal">
         <div class="ring" role="img" aria-label="${esc(p.ringLabel)}"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fgc" cx="60" cy="60" r="52" pathLength="1"/></svg><b aria-hidden="true">7.5</b></div>
-        <div><${home ? 'h3' : 'h2'} class="ntitle">${esc(masters.title)}</${home ? 'h3' : 'h2'}><p>${esc(masters.text)}</p>${home ? '' : `<h2 class="ntitle mt">${esc(ielts.title)}</h2><p>${esc(ielts.text)}</p>`}</div>
+        <div><${home ? 'h3' : 'h2'} class="ntitle">${esc(masters.title)}</${home ? 'h3' : 'h2'}><p>${esc(masters.text)}</p><${home ? 'h3' : 'h2'} class="ntitle mt">${esc(ielts.title)}</${home ? 'h3' : 'h2'}><p>${esc(ielts.text)}</p></div>
       </div>`;
-  return sectionWrap({ id: 'plans', title: esc(t.nav.plans), intro: esc(p.lead), body, more: esc(t.home.more.plans), home });
+  return sectionWrap({ id: 'plans', title: esc(t.nav.plans), intro: esc(p.lead), body, home });
 }
 
 function secContact({ t, site, home }) {
@@ -178,12 +177,12 @@ function secContact({ t, site, home }) {
           <div class="lk"><div><p class="small">LinkedIn</p>${externalLink(site.contacts.linkedin, esc(displayUrl(site.contacts.linkedin)), t)}</div></div>
           <div class="lk"><div><p class="small">GitHub</p>${externalLink(site.contacts.github, esc(displayUrl(site.contacts.github)), t)}</div></div>
         </div>`;
-  if (home) return sectionWrap({ id: 'contact', title: esc(t.nav.contact), intro: esc(c.lead), body: `<div class="ct ct-home reveal">${links}</div>`, more: esc(t.home.more.contact), home });
+  const sh = home ? 'h3' : 'h2';
   const form = `<form id="contact-form" class="contact-form" action="mailto:${esc(email)}" method="post" enctype="text/plain"
           data-email="${esc(email)}" data-min="${site.minMessageLength}"
           data-err-name="${esc(c.errName)}" data-err-message="${fmt(c.errMessage, { min: site.minMessageLength })}"
           data-status="${fmt(c.status, { email })}" data-subject="${esc(c.mailSubject)}" aria-labelledby="form-title">
-          <h2 class="sub" id="form-title">${esc(c.formTitle)}</h2>
+          <${sh} class="sub" id="form-title">${esc(c.formTitle)}</${sh}>
           <div class="field">
             <label for="cf-name">${esc(c.nameLabel)}</label>
             <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="cf-name-err">
@@ -199,8 +198,8 @@ function secContact({ t, site, home }) {
           <p class="status" role="status" aria-live="polite"></p>
         </form>`;
   const body = `<div class="ct reveal">${links}${form}</div>
-      <div id="privacy" class="privacy reveal"><h2 class="sub">${esc(c.privacyTitle)}</h2>${c.privacy.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`;
-  return sectionWrap({ id: 'contact', title: esc(t.nav.contact), body, home });
+      <div id="privacy" class="privacy reveal"><${sh} class="sub">${esc(c.privacyTitle)}</${sh}>${c.privacy.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`;
+  return sectionWrap({ id: 'contact', title: esc(t.nav.contact), intro: esc(c.lead), body, home });
 }
 
 const sections = { projects: secProjects, education: secEducation, activities: secActivities, plans: secPlans, contact: secContact };

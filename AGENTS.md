@@ -20,7 +20,7 @@ Out of scope: login, database, server-side form handling, analytics, third-party
 - Do **not invent facts**: no grades, dates, roles, awards or project details that are not already in the content files or confirmed by the owner. Mark unknowns as a question to the owner instead.
 - Privacy: never add phone numbers, addresses, dates of birth, ID numbers, grades, documents or photos of other people.
 - HTML: semantic elements, one `h1` per page, `aria-current` in navigation, labels for form fields, alt text for images.
-- Design F: one top-to-bottom column, soft navy default + light theme (both must pass contrast), Inter, one accent colour. Home shows every section in short form; each inner page shows its section in full. Motion only on load, on scroll or on click, and none under prefers-reduced-motion.
+- Design F: one top-to-bottom column, soft navy default + light theme (both must pass contrast), Inter, one accent colour. Home shows every section in full (owner request: no "more" links); each inner page repeats its own section. Motion only on load, on scroll or on click, and none under prefers-reduced-motion.
 - Any new font must contain the Kazakh letters ә ғ қ ң ө ұ ү һ і (check before adding).
 - CSS: mobile-first, custom properties in `:root`, contrast ≥ 4.5:1 in light and dark mode, respect `prefers-reduced-motion`.
 - JavaScript: progressive enhancement only — every page must work without JS; wrap `localStorage` in try/catch.

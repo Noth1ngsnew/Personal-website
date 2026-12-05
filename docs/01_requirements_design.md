@@ -331,6 +331,7 @@ The visual design went through several rounds with the owner. Each variant was b
 | 5 | D Bento grid, soft navy, Apple-style | "Looks messy" → tidied → "I don't like bento, I need top to bottom" | Rejected |
 | 6 | E Top-to-bottom single column | "Boring, not many features" | Refined into F |
 | 7 | **F Top-to-bottom with features** | "Design completed" | **Accepted** |
+| 8 | F, after use | "Remove the «Подробнее» links that open separate pages" | Home now shows every section in full (all 21 subjects, contact form, privacy); links removed |
 
 **Final design (F).** One calm column read from top to bottom, soft navy (or light) background, Inter. Home: large name with a role line that cycles through what the owner does; a stats strip that counts up (3rd year, 21 subjects, 2 team projects, 3 languages); project showcase cards with small drawn app previews; education cards; a timeline of achievements that fills as you scroll; hobbies with icons; an IELTS ring filled to 7.5/9; contact links with a copy-e-mail button. Inner pages repeat the same sections in full (all 21 subjects in an accordion, the contact form and privacy statement). Site-wide: sticky header with current page marked, reading-progress bar, theme switch, back-to-top button.
 **Motion rules:** each animation answers scrolling or a click, or happens once on load; all of it is switched off under `prefers-reduced-motion`, and all content is visible without JavaScript.

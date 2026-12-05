@@ -215,7 +215,7 @@ main:focus { outline: none; }
 
 /* contact */
 .ct { display: grid; gap: 24px; }
-@media (min-width: 760px) { .ct:not(.ct-home) { grid-template-columns: 1fr 1.15fr; align-items: start; } .ct-home .links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .ct { grid-template-columns: 1fr 1.15fr; align-items: start; } }
 .links { display: grid; gap: 12px; }
 .lk { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
 .lk a { font-weight: 600; word-break: break-word; }
@@ -269,3 +269,4 @@ main:focus { outline: none; }
 .lk { flex-wrap: wrap; }
 .lk > div { flex: 1 1 12rem; }
 .page-hero + .s { padding-top: 56px; }
+.s h3.sub { font-size: 22px; font-weight: 650; letter-spacing: -.015em; margin-bottom: 8px; }

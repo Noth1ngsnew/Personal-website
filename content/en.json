@@ -77,14 +77,7 @@
         "n": 3,
         "label": "languages on this site"
       }
-    ],
-    "more": {
-      "education": "All 21 subjects",
-      "activities": "More about activities",
-      "projects": "Project details",
-      "plans": "More about plans",
-      "contact": "Write a message"
-    }
+    ]
   },
   "education": {
     "lead": "My studies so far — from school in Taraz to Information Systems at KBTU.",
