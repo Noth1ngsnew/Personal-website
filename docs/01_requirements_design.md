@@ -122,15 +122,15 @@
 **Iteration 1** (MVP): B-01 … B-05 → ends at Checkpoint #03 (prototype).
 **Iteration 2** (quality & launch): B-06 … B-11 → ends at Checkpoint #05 (launch).
 
-**Checkpoint log** (fill in what actually happened):
+**Checkpoint log** (reviews held on 05.12.2026 by the owner with the AI assistant; the whole project was completed in one day, so both iterations ran on the same date):
 
 | Checkpoint | Date | Feedback / findings | What changed afterwards |
 |---|---|---|---|
-| #01 Requirements | 05.12.2026 | _to fill_ | _to fill_ |
-| #02 Design | 05.12.2026 | _to fill_ | _to fill_ |
-| #03 Prototype | 05.12.2026 | _to fill_ | _to fill_ |
-| #04 Quality | 05.12.2026 | _to fill_ | _to fill_ |
-| #05 Launch | 05.12.2026 | _to fill_ | _to fill_ |
+| #01 Requirements | 05.12.2026 | Owner reviewed the requirements draft: the film role is supporting (not lead); AlmaPass is a team project; Pushkin competition = recitation, 2019, 6th grade; Decentrathon project and role clarified; Cyrillic name confirmed | FR-04, content inventory and privacy table updated; facts added to the implementation prompt |
+| #02 Design | 05.12.2026 | Owner rejected six design directions (template, book page, route, terminal/credits/graph, bento, plain column) and gave reasons | Final design F; DD-03 (Inter after Kazakh glyph checks), DD-04 (dark + light theme); design history §3.7 |
+| #03 Prototype | 05.12.2026 | Owner supplied the official transcript: 21 completed subjects, not 7; asked to remove "more" links, show subjects by semester and order the timeline 2018 → 2026 | FR-03 rewritten; semester path; Home shows full sections; transcript used for names only |
+| #04 Quality | 05.12.2026 | 18 automated checks, agentic code review (14 findings), owner decisions | 11 accepted, 2 corrected, 2 rejected; defects D-01…D-11 fixed (§6.3) |
+| #05 Launch | 05.12.2026 | Hosting outage (FTP login failed) delayed upload; live checks L-01…L-11 passed; Lighthouse 98/100/100/100 | Site live at https://danialskabekov.freedev.app; limitations recorded (§8.4) |
 
 ---
 

@@ -33,7 +33,8 @@ src/
   static/.htaccess  Apache config for InfinityFree
 build.js          generator: checks translations, writes dist/
 tests/smoke_test.py  18 automated checks (Playwright + axe-core), dev only
-docs/             requirements, design, UML (Mermaid), prompts, report sources
+docs/             requirements & design, UML (Mermaid), prompts, code review, report sources (docs/report)
+scripts/build_report.py  builds 01_Report.pdf from docs/ (pandoc + Mermaid + Chrome), dev only
 dist/             build output — upload its contents to htdocs/ (not committed)
 ```
 
