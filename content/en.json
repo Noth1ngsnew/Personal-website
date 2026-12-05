@@ -1,0 +1,125 @@
+{
+  "name": "Danial Skabekov",
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "mainNav": "Main navigation",
+    "langLabel": "Choose language",
+    "newTab": "opens in a new tab",
+    "footerContent": "Text content © {year} Danial Skabekov. Website code under the MIT licence.",
+    "footerPrivacy": "Privacy"
+  },
+  "nav": {
+    "index": "Home",
+    "education": "Education",
+    "activities": "Activities",
+    "projects": "Projects",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "meta": {
+    "index": { "title": "Danial Skabekov — Information Systems student at KBTU", "description": "Personal website of Danial Skabekov, a third-year Information Systems student at KBTU in Almaty." },
+    "education": { "title": "Education and subjects — Danial Skabekov", "description": "KBTU, Information Systems major, previous school and completed university subjects." },
+    "activities": { "title": "Activities and achievements — Danial Skabekov", "description": "Hobbies, achievements and extracurricular activities of Danial Skabekov." },
+    "projects": { "title": "Projects — Danial Skabekov", "description": "Librarium and AlmaPass: web projects with links to their source code." },
+    "plans": { "title": "Future plans — Danial Skabekov", "description": "Plans for a master's degree abroad and an IELTS target of 7.5." },
+    "contact": { "title": "Contact and privacy — Danial Skabekov", "description": "How to contact Danial Skabekov and what this website does with your data." }
+  },
+  "home": {
+    "kicker": "Personal website",
+    "lead": "I am a third-year Information Systems student at Kazakh-British Technical University (KBTU) in Almaty. I build web applications, solve algorithmic problems and like turning ideas into working products. My next goal is a master's degree abroad.",
+    "glanceTitle": "At a glance",
+    "glance": [
+      { "label": "Studying", "text": "Information Systems, KBTU, 3rd year" },
+      { "label": "Building", "text": "Web apps with Angular and Django" },
+      { "label": "Preparing", "text": "IELTS 7.5 and a master's degree abroad" }
+    ],
+    "sectionsTitle": "On this site",
+    "cards": {
+      "education": "University, school and the subjects I have completed.",
+      "activities": "Hobbies, achievements and life outside lectures.",
+      "projects": "Librarium and AlmaPass, with links to the code.",
+      "plans": "Where I want to go next.",
+      "contact": "How to reach me, and a short privacy note."
+    }
+  },
+  "education": {
+    "lead": "My studies so far — from school in Taraz to Information Systems at KBTU.",
+    "universityTitle": "University",
+    "university": { "name": "Kazakh-British Technical University (KBTU), Almaty", "detail": "Bachelor's programme in Information Systems, 3rd year" },
+    "schoolTitle": "School",
+    "school": { "name": "Sherkhan Murtaza School-Gymnasium, Taraz", "detail": "Secondary education before university" },
+    "subjectsTitle": "Completed subjects",
+    "subjects": [
+      { "name": "Algorithms and Data Structures", "text": "Complexity analysis, sorting and searching, linked lists, stacks, queues, trees, heaps, hash tables and graph algorithms." },
+      { "name": "Calculus 1", "text": "Limits, continuity, derivatives and their applications, and an introduction to integrals." },
+      { "name": "Calculus 2", "text": "Integration techniques, applications of integrals, sequences and series." },
+      { "name": "Principles of Programming 1", "text": "Programming fundamentals: variables, control flow, functions, arrays and basic problem solving." },
+      { "name": "Principles of Programming 2", "text": "Object-oriented programming, data structures in code and modular program design." },
+      { "name": "Databases", "text": "The relational model, ER modelling, SQL, normalisation, transactions and indexes." },
+      { "name": "Introduction to Machine Learning", "text": "Supervised and unsupervised learning: regression, classification, clustering and model evaluation." }
+    ]
+  },
+  "activities": {
+    "lead": "What I do outside lectures — and a few things I am proud of.",
+    "hobbiesTitle": "Hobbies",
+    "hobbies": [
+      "Watching FC Barcelona matches",
+      "Solving algorithmic problems",
+      "Going to the cinema",
+      "Reading"
+    ],
+    "achievementsTitle": "Achievements",
+    "achievements": [
+      { "title": "Decentrathon 6.0 — participant", "meta": "2026", "text": "Our team built Qazaq Loc QA, a quality-control tool that finds errors in the Kazakh and Uzbek localisation of a mobile game, together with a corrected Kazakh translation checked by native speakers. My part was verifying that the Kazakh translation was correct." },
+      { "title": "City Pushkin poetry recitation competition — winner", "meta": "2019, 6th grade", "text": "Won the city-level competition for reciting poems by Alexander Pushkin." }
+    ],
+    "extraTitle": "Extracurricular",
+    "extra": [
+      { "title": "Short film \"Second\" — supporting role", "meta": "2018", "text": "Played a supporting role in the short film \"Second\"." }
+    ]
+  },
+  "projects": {
+    "lead": "Projects I have worked on. The source code is public on GitHub.",
+    "stackLabel": "Tech stack",
+    "repoLink": "Source code on GitHub",
+    "items": {
+      "librarium": { "type": "Team project", "text": "A web app for tracking personal reading: a book list with statuses (Reading, Finished, Want to Read), page-by-page progress, star-rated reviews and achievement badges." },
+      "almapass": { "type": "", "text": "A platform that brings Almaty city events together in one catalogue. Visitors check in with a QR code and receive NFT rewards (ERC-721 on the Polygon Amoy test network); loyalty levels unlock discounts. The interface is available in English, Russian and Kazakh." }
+    }
+  },
+  "plans": {
+    "lead": "Where I am heading after my bachelor's degree.",
+    "items": [
+      { "title": "Master's degree abroad", "text": "I plan to continue my studies in a master's programme abroad." },
+      { "title": "IELTS 7.5", "text": "My target is an overall IELTS band score of 7.5, to meet the English requirements of international master's programmes." }
+    ]
+  },
+  "contact": {
+    "lead": "The best way to reach me is by e-mail or LinkedIn.",
+    "linksTitle": "Contacts",
+    "emailLabel": "E-mail",
+    "formTitle": "Write a message",
+    "formHint": "The button opens a draft in your own e-mail app. Nothing is sent or stored by this website.",
+    "nameLabel": "Your name",
+    "messageLabel": "Message",
+    "submit": "Open e-mail draft",
+    "errName": "Please enter your name.",
+    "errMessage": "Please write at least {min} characters.",
+    "status": "Your e-mail app should open now. If it does not, write directly to {email}.",
+    "mailSubject": "Message from your website — {name}",
+    "privacyTitle": "Privacy",
+    "privacy": [
+      "This website publishes only information I chose to share: my education, interests, projects and professional contacts. It does not publish my phone number, home address, grades, ID numbers or documents.",
+      "The website itself sets no cookies and uses no analytics or third-party scripts. Your language choice is saved only in your own browser (localStorage). The hosting provider may set a technical cookie for its bot protection.",
+      "The contact form sends nothing to a server: it only opens a draft in your own e-mail app."
+    ]
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist. Go to the home page:"
+  },
+  "root": {
+    "greeting": "Welcome! Please choose a language."
+  }
+}

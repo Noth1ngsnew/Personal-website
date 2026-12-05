@@ -1,0 +1,31 @@
+{
+  "baseUrl": "",
+  "year": 2026,
+  "defaultLang": "en",
+  "languages": [
+    { "code": "kk", "short": "ҚАЗ", "name": "Қазақша" },
+    { "code": "ru", "short": "РУС", "name": "Русский" },
+    { "code": "en", "short": "ENG", "name": "English" }
+  ],
+  "pages": ["index", "education", "activities", "projects", "plans", "contact"],
+  "contacts": {
+    "email": "d_skabekov@kbtu.kz",
+    "linkedin": "https://www.linkedin.com/in/skabekov-danial-aa02a4345",
+    "github": "https://github.com/Noth1ngsnew"
+  },
+  "projects": [
+    {
+      "id": "librarium",
+      "name": "Librarium",
+      "url": "https://github.com/Noth1ngsnew/Librarium",
+      "stack": ["Angular 17", "Django REST Framework", "JWT"]
+    },
+    {
+      "id": "almapass",
+      "name": "AlmaPass",
+      "url": "https://github.com/Noth1ngsnew/AlmaPass",
+      "stack": ["Django", "PostgreSQL", "Angular", "Solidity", "Polygon Amoy"]
+    }
+  ],
+  "minMessageLength": 10
+}
