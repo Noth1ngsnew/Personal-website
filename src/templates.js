@@ -151,12 +151,13 @@ const bodies = {
 
   education({ t }) {
     const e = t.education;
-    const subjects = e.subjects.map((s) => `<li><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join('');
+    const subjects = e.groups.map((g) => `<li class="subject-group"><h3>${esc(g.title)}</h3><ul class="subjects">${g.items.map((s) => `<li><h4>${esc(s.name)}</h4><p>${esc(s.text)}</p></li>`).join('')}</ul></li>`).join('');
     return `
     ${pageHead(esc(t.nav.education), esc(e.lead))}
     ${row('uni-title', esc(e.universityTitle), `<p class="entry-title">${esc(e.university.name)}</p><p>${esc(e.university.detail)}</p>`)}
     ${row('school-title', esc(e.schoolTitle), `<p class="entry-title">${esc(e.school.name)}</p><p>${esc(e.school.detail)}</p>`)}
-    ${row('subjects-title', esc(e.subjectsTitle), `<ul class="subjects">${subjects}</ul>`)}`;
+    ${row('subjects-title', esc(e.subjectsTitle), `<ul class="subject-groups">${subjects}</ul>`)}
+    ${row('current-title', esc(e.currentTitle), `<ul class="plain-list">${e.current.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`)}`;
   },
 
   activities({ t }) {

@@ -97,35 +97,120 @@
       "detail": "Secondary education before university"
     },
     "subjectsTitle": "Completed subjects",
-    "subjects": [
+    "currentTitle": "This semester (Fall 2026)",
+    "groups": [
       {
-        "name": "Algorithms and Data Structures",
-        "text": "Complexity analysis, sorting and searching, linked lists, stacks, queues, trees, heaps, hash tables and graph algorithms."
+        "title": "Programming and computer science",
+        "items": [
+          {
+            "name": "Principles of Programming I",
+            "text": "Programming fundamentals: variables, control flow, functions, arrays and problem solving."
+          },
+          {
+            "name": "Principles of Programming II",
+            "text": "Continued programming: working with data structures in code and writing larger programs."
+          },
+          {
+            "name": "Object-Oriented Programming and Design",
+            "text": "Classes, inheritance, interfaces and design principles for maintainable code."
+          },
+          {
+            "name": "Algorithms and Data Structures",
+            "text": "Complexity analysis, sorting and searching, lists, stacks, queues, trees, heaps, hash tables and graph algorithms."
+          },
+          {
+            "name": "Discrete Structures",
+            "text": "Logic, sets, relations, combinatorics and graphs for computer science."
+          },
+          {
+            "name": "Computer Systems Architecture",
+            "text": "How a computer works inside: data representation, processor, memory and input/output."
+          },
+          {
+            "name": "Web Development",
+            "text": "Building web applications: front end, back end and working with APIs."
+          },
+          {
+            "name": "Introduction to Machine Learning",
+            "text": "Supervised and unsupervised learning: regression, classification, clustering and model evaluation."
+          }
+        ]
       },
       {
-        "name": "Calculus 1",
-        "text": "Limits, continuity, derivatives and their applications, and an introduction to integrals."
+        "title": "Mathematics",
+        "items": [
+          {
+            "name": "Calculus 1",
+            "text": "Limits, continuity, derivatives and their applications, and an introduction to integrals."
+          },
+          {
+            "name": "Calculus 2",
+            "text": "Integration techniques, applications of integrals, sequences and series."
+          },
+          {
+            "name": "Linear Algebra for Engineers",
+            "text": "Vectors, matrices, systems of linear equations, determinants and eigenvalues."
+          },
+          {
+            "name": "Statistics",
+            "text": "Descriptive statistics, probability distributions, estimation and hypothesis testing."
+          }
+        ]
       },
       {
-        "name": "Calculus 2",
-        "text": "Integration techniques, applications of integrals, sequences and series."
+        "title": "Information systems and infrastructure",
+        "items": [
+          {
+            "name": "Information and Communication Technologies",
+            "text": "Overview of hardware, software, networks, the internet and digital tools."
+          },
+          {
+            "name": "Databases",
+            "text": "The relational model, ER modelling, SQL, normalisation, transactions and indexes."
+          },
+          {
+            "name": "IT Infrastructure and Computer Networks",
+            "text": "Network models and protocols, addressing and how IT infrastructure is organised."
+          }
+        ]
       },
       {
-        "name": "Principles of Programming 1",
-        "text": "Programming fundamentals: variables, control flow, functions, arrays and basic problem solving."
-      },
-      {
-        "name": "Principles of Programming 2",
-        "text": "Object-oriented programming, data structures in code and modular program design."
-      },
-      {
-        "name": "Databases",
-        "text": "The relational model, ER modelling, SQL, normalisation, transactions and indexes."
-      },
-      {
-        "name": "Introduction to Machine Learning",
-        "text": "Supervised and unsupervised learning: regression, classification, clustering and model evaluation."
+        "title": "Languages and humanities",
+        "items": [
+          {
+            "name": "English (Intermediate, B1)",
+            "text": "Academic and everyday English, two semesters."
+          },
+          {
+            "name": "Professional Kazakh (C2)",
+            "text": "Kazakh for professional and academic communication."
+          },
+          {
+            "name": "Russian Language",
+            "text": "Russian for academic and professional communication."
+          },
+          {
+            "name": "History of Kazakhstan",
+            "text": "The history of Kazakhstan from ancient times to the present."
+          },
+          {
+            "name": "Socio-Political Studies",
+            "text": "Political science, sociology, cultural studies and psychology."
+          },
+          {
+            "name": "Physical Education",
+            "text": "Physical training, two semesters."
+          }
+        ]
       }
+    ],
+    "current": [
+      "IT Audit",
+      "Volunteering",
+      "Software Development Tools",
+      "Cybersecurity Fundamentals",
+      "Business Fundamentals for Information Systems",
+      "Fundamentals of Information Systems"
     ]
   },
   "activities": {

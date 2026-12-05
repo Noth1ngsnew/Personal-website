@@ -46,7 +46,7 @@
 |---|---|---|
 | FR-01 | The Home page shows the student's name, a short introduction (university, major, year) and links to every main section. | Must |
 | FR-02 | The Education page shows KBTU, the Information Systems major, the current year (3rd) and the previous school: Sherkhan Murtaza School-Gymnasium, Taraz. | Must |
-| FR-03 | The Education page lists completed subjects (ADS, Calculus 1 & 2, Principles of Programming 1 & 2, Databases, Intro to Machine Learning) with a short, accurate description of each. No grades. | Must |
+| FR-03 | The Education page lists all 21 completed subjects, grouped (programming and CS, mathematics, information systems and infrastructure, languages and humanities), each with a short description, plus the 6 subjects of the current semester. Subject names come from the official transcript; no grades, GPA, student ID or date of birth are shown. | Must |
 | FR-04 | The Activities page shows hobbies, achievements (Decentrathon 6.0 participation with the team project Qazaq Loc QA; winner of the city Pushkin poetry recitation competition, 2019, 6th grade) and extracurricular activity (supporting role in the short film "Second", 2018). | Must |
 | FR-05 | The Projects page shows Librarium and AlmaPass with a description, tech stack, team/individual note and a link to the public GitHub repository. | Must |
 | FR-06 | The Plans page shows future plans: a master's degree abroad and an IELTS target score of 7.5. | Must |
@@ -143,7 +143,7 @@
 | Name, intro text | Home | ✔ | ✔ | ✔ | Written by Danial |
 | KBTU, Information Systems, 3rd year | Education | ✔ | ✔ | ✔ | Danial (own facts) |
 | Sherkhan Murtaza School-Gymnasium, Taraz | Education | ✔ | ✔ | ✔ | Danial (own facts) |
-| 7 completed subjects + descriptions | Education | ✔ | ✔ | ✔ | Danial; descriptions checked against KBTU syllabi |
+| 21 completed subjects (grouped) + descriptions; 6 current-semester subjects | Education | ✔ | ✔ | ✔ | Subject names from Danial's official transcript (used as a source only, **not published or committed**); descriptions written for the site and approved by Danial |
 | Hobbies (FC Barcelona matches, algorithmic problems, cinema, reading) | Activities | ✔ | ✔ | ✔ | Danial |
 | Achievement: Decentrathon 6.0 participant (2026), team project Qazaq Loc QA; own role: verifying the Kazakh translation | Activities | ✔ | ✔ | ✔ | Danial; teammates not named |
 | Achievement: winner, city Pushkin poetry recitation competition (2019, 6th grade) | Activities | ✔ | ✔ | ✔ | Danial |
@@ -167,7 +167,7 @@ No photographs, certificates or third-party images are published, so no external
 | Full name, university, major, year | Public | Needed for the assignment's purpose |
 | Previous school name and city | Public | Required content; city level only |
 | Completed subjects (names, descriptions) | Public | Required content |
-| Grades, GPA, transcripts | **Omitted** | Forbidden by the brief; sensitive |
+| Grades, GPA, transcripts, student ID, date of birth | **Omitted** | Forbidden by the brief; sensitive. The transcript was used only to copy subject names. |
 | Hobbies, achievements, film role | Public | Chosen by the student |
 | KBTU e-mail, LinkedIn, GitHub | Public | Professional contact channels |
 | Phone number, Telegram, Instagram | **Private** | Not needed; spam/abuse risk |
