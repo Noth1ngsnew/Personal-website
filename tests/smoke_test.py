@@ -222,6 +222,15 @@ async def main():
             check('TC-17', 'axe-core WCAG 2.1 AA scan in light theme: 0 violations', not violations, '; '.join(violations[:5]))
             await page.evaluate("localStorage.removeItem('theme')")
 
+        # TC-18: subjects by semester — 23 course entries (21 distinct), descriptions toggle
+        await page.goto(f'{base}/ru/education.html')
+        n_items = await page.locator('.sem-item:not(.sem-now) .sem-subj li').count()
+        hidden_before = not await page.locator('.sem-subj .desc').first.is_visible()
+        await page.click('.desc-toggle')
+        shown_after = await page.locator('.sem-subj .desc').first.is_visible()
+        pressed = await page.get_attribute('.desc-toggle', 'aria-pressed')
+        check('TC-18', 'Subjects by semester: 23 entries, "show descriptions" toggle works', n_items == 23 and hidden_before and shown_after and pressed == 'true', f'{n_items} {hidden_before} {shown_after} {pressed}')
+
         check('TC-15', 'No JavaScript errors during all tests', not js_errors, '; '.join(js_errors[:3]))
         await browser.close()
     if server:

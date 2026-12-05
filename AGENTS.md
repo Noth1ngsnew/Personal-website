@@ -28,5 +28,5 @@ Out of scope: login, database, server-side form handling, analytics, third-party
 - No secrets, passwords or FTP credentials in the repository.
 
 ## Acceptance criteria to keep green
-AC-01 … AC-14 in `docs/01_requirements_design.md`; automated coverage in `tests/smoke_test.py` (TC-01 … TC-17).
+AC-01 … AC-14 in `docs/01_requirements_design.md`; automated coverage in `tests/smoke_test.py` (TC-01 … TC-18).
 Commit messages: imperative, describe the change and reference IDs when relevant (e.g. "Fix menu overflow in RU (NFR-01)").

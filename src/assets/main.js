@@ -33,6 +33,7 @@
     initReveal();
     initScroll();
     initCopy();
+    initDescToggle();
     initContactForm();
   });
 
@@ -154,6 +155,20 @@
         var fail = function () { toast(btn.getAttribute('data-fail')); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fail);
         else fail();
+      });
+    });
+  }
+
+  // Subjects by semester: compact chips, or full descriptions on request.
+  function initDescToggle() {
+    each('.desc-toggle', function (btn) {
+      var box = btn.closest('.sems');
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var on = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(on));
+        btn.textContent = btn.getAttribute(on ? 'data-hide' : 'data-show');
+        box.classList.toggle('show-desc', on);
       });
     });
   }

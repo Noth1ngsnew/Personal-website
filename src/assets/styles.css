@@ -160,23 +160,33 @@ main:focus { outline: none; }
 .edu .etitle { font-size: 21px; font-weight: 650; letter-spacing: -.015em; line-height: 1.3; margin: 6px 0 4px; }
 .edu p:not(.small) { color: var(--muted); font-size: 16px; }
 @media (min-width: 700px) { .edu { grid-template-columns: 1fr 1fr; } }
-.acc { margin-top: 48px; }
-.acc .small { margin-bottom: 14px; }
-.cnt { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: var(--bg2); color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: 0; vertical-align: middle; }
-.acc details { border-top: 1px solid var(--line); }
-.acc details:last-child { border-bottom: 1px solid var(--line); }
-.acc summary { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 14px 4px; cursor: pointer; list-style: none; font-size: 18px; font-weight: 600; }
-.acc summary::-webkit-details-marker { display: none; }
-.acc summary .cnt { margin-right: auto; }
-.acc summary::after { content: "+"; font-size: 24px; font-weight: 400; color: var(--muted); transition: transform .25s; }
-.acc details[open] summary::after { transform: rotate(45deg); }
-.subj { display: grid; gap: 16px; list-style: none; margin: 4px 4px 24px; padding: 0; }
-.subj h4 { font-size: 16.5px; font-weight: 600; }
-.subj p { color: var(--muted); font-size: 15.5px; }
-@media (min-width: 700px) { .subj { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
-.now { margin-top: 44px; }
-.now ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 10px 0 0; padding: 0; }
-.now li { padding: 7px 14px; border: 1px dashed var(--field); border-radius: 999px; font-size: 14.5px; }
+/* subjects by semester: a vertical path; descriptions shown without JS, toggled with JS */
+.cnt { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: var(--bg2); color: var(--accent); font-size: 13px; font-weight: 600; vertical-align: middle; }
+.sems { margin-top: 52px; }
+.sems-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
+.sems-top .small { max-width: 52ch; }
+.btn.small-btn { min-height: 40px; padding: 0 16px; font-size: 14.5px; }
+.btn.small-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.sem { position: relative; list-style: none; margin: 0; padding: 0 0 0 34px; }
+.sem::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--accent), var(--accent) 80%, var(--line)); }
+.sem-item { position: relative; padding-bottom: 30px; }
+.sem-item:last-child { padding-bottom: 0; }
+.sem-item::before { content: ""; position: absolute; left: -34px; top: 5px; z-index: 1; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+.sem-now::before { background: var(--bg); border-style: dashed; }
+.sem-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 12px; }
+.sem-head .yr { color: var(--accent); font-size: 14px; font-weight: 600; }
+.sem-term { font-size: 21px; font-weight: 650; letter-spacing: -.015em; }
+.badge { margin-left: 6px; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700; }
+.sem-subj { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.sem-subj li { padding: 8px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.sem-subj .nm { font-size: 15px; font-weight: 600; }
+.sem-subj .desc { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.sem-now .sem-subj li { background: transparent; border-style: dashed; border-color: var(--field); }
+/* with JS: compact chips until "Show descriptions" is pressed */
+.js .sems:not(.show-desc) .sem-subj .desc { display: none; }
+.sems.show-desc .sem-subj { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .sems.show-desc .sem-subj { grid-template-columns: 1fr 1fr; } }
+.s h4.sem-term, .s h3.sem-term { margin: 0; }
 
 /* activities: timeline fills as you scroll (--fill set by main.js) */
 .s h2.sub.reveal:first-child { margin-bottom: 24px; }

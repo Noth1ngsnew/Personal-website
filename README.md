@@ -32,7 +32,7 @@ src/
   assets/         styles.css, main.js, favicon.svg  (copied to dist/assets)
   static/.htaccess  Apache config for InfinityFree
 build.js          generator: checks translations, writes dist/
-tests/smoke_test.py  17 automated checks (Playwright + axe-core), dev only
+tests/smoke_test.py  18 automated checks (Playwright + axe-core), dev only
 docs/             requirements, design, UML (Mermaid), prompts, report sources
 dist/             build output — upload its contents to htdocs/ (not committed)
 ```

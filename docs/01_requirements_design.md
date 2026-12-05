@@ -46,7 +46,7 @@
 |---|---|---|
 | FR-01 | The Home page shows the student's name, a short introduction (university, major, year) and links to every main section. | Must |
 | FR-02 | The Education page shows KBTU, the Information Systems major, the current year (3rd) and the previous school: Sherkhan Murtaza School-Gymnasium, Taraz. | Must |
-| FR-03 | The Education page lists all 21 completed subjects, grouped (programming and CS, mathematics, information systems and infrastructure, languages and humanities), each with a short description, plus the 6 subjects of the current semester. Subject names come from the official transcript; no grades, GPA, student ID or date of birth are shown. | Must |
+| FR-03 | The Education section shows all 21 completed subjects as a path by semester (Fall 2024 → Spring 2026, with year of study), plus the 6 subjects of the current semester marked "now"; a button shows a short description of each subject. Subject names come from the official transcript; no grades, GPA, student ID or date of birth are shown. | Must |
 | FR-04 | The Activities page shows hobbies, achievements (Decentrathon 6.0 participation with the team project Qazaq Loc QA; winner of the city Pushkin poetry recitation competition, 2019, 6th grade) and extracurricular activity (supporting role in the short film "Second", 2018). | Must |
 | FR-05 | The Projects page shows Librarium and AlmaPass with a description, tech stack, team/individual note and a link to the public GitHub repository. | Must |
 | FR-06 | The Plans page shows future plans: a master's degree abroad and an IELTS target score of 7.5. | Must |
@@ -332,6 +332,7 @@ The visual design went through several rounds with the owner. Each variant was b
 | 6 | E Top-to-bottom single column | "Boring, not many features" | Refined into F |
 | 7 | **F Top-to-bottom with features** | "Design completed" | **Accepted** |
 | 8 | F, after use | "Remove the «Подробнее» links that open separate pages" | Home now shows every section in full (all 21 subjects, contact form, privacy); links removed |
+| 9 | F, subjects | "Can the 21 subjects be shown differently?" → chose "by semester (path)" from 4 options | Accordion replaced by a semester timeline with a show/hide descriptions button |
 
 **Final design (F).** One calm column read from top to bottom, soft navy (or light) background, Inter. Home: large name with a role line that cycles through what the owner does; a stats strip that counts up (3rd year, 21 subjects, 2 team projects, 3 languages); project showcase cards with small drawn app previews; education cards; a timeline of achievements that fills as you scroll; hobbies with icons; an IELTS ring filled to 7.5/9; contact links with a copy-e-mail button. Inner pages repeat the same sections in full (all 21 subjects in an accordion, the contact form and privacy statement). Site-wide: sticky header with current page marked, reading-progress bar, theme switch, back-to-top button.
 **Motion rules:** each animation answers scrolling or a click, or happens once on load; all of it is switched off under `prefers-reduced-motion`, and all content is visible without JavaScript.

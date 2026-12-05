@@ -130,17 +130,25 @@ function secEducation({ t, home }) {
         <div><p class="small">${esc(e.nowLabel)}</p><${hl} class="etitle">${esc(e.university.name)}</${hl}><p>${esc(e.university.detail)}</p></div>
         <div><p class="small">${esc(e.schoolTitle)}</p><${hl} class="etitle">${esc(e.school.name)}</${hl}><p>${esc(e.school.detail)}</p></div>
       </div>`;
-  const groups = e.groups.map((g, i) => `
-        <details${i === 0 ? ' open' : ''}><summary><span>${esc(g.title)}</span><span class="cnt">${g.items.length}</span></summary>
-          <ul class="subj">${g.items.map((s) => `<li><h4>${esc(s.name)}</h4><p>${esc(s.text)}</p></li>`).join('')}</ul>
-        </details>`).join('');
-  const total = e.groups.reduce((n, g) => n + g.items.length, 0);
+  const sems = e.semesters.map((sem) => `
+          <li class="sem-item">
+            <div class="sem-head"><p class="yr">${esc(sem.year)}</p><${home ? 'h4' : 'h3'} class="sem-term">${esc(sem.term)}</${home ? 'h4' : 'h3'}></div>
+            <ul class="sem-subj">${sem.items.map((x) => `<li><span class="nm">${esc(x.name)}</span><span class="desc">${esc(x.text)}</span></li>`).join('')}</ul>
+          </li>`).join('');
+  const now = `
+          <li class="sem-item sem-now">
+            <div class="sem-head"><p class="yr">${esc(e.nowYear)} <span class="badge">${esc(e.nowBadge)}</span></p><${home ? 'h4' : 'h3'} class="sem-term">${esc(e.nowTerm)}</${home ? 'h4' : 'h3'}></div>
+            <ul class="sem-subj">${e.current.map((c) => `<li><span class="nm">${esc(c)}</span></li>`).join('')}</ul>
+          </li>`;
   const body = `${cards}
-      <div class="acc reveal">
-        <${hl} class="sub">${esc(e.subjectsTitle)} <span class="cnt">${total}</span></${hl}>
-        <p class="small">${esc(e.accHint)}</p>${groups}
-      </div>
-      <div class="now reveal"><${hl} class="sub">${esc(e.currentTitle)}</${hl}><ul>${e.current.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>`;
+      <div class="sems reveal">
+        <div class="sems-top">
+          <div><${hl} class="sub">${esc(e.subjectsTitle)}</${hl}><p class="small">${esc(e.subjectsHint)}</p></div>
+          <button class="btn small-btn desc-toggle" type="button" aria-pressed="false" data-show="${esc(e.showDesc)}" data-hide="${esc(e.hideDesc)}" hidden>${esc(e.showDesc)}</button>
+        </div>
+        <ol class="sem">${sems}${now}
+        </ol>
+      </div>`;
   return sectionWrap({ id: 'education', title: esc(t.nav.education), intro: esc(e.lead), body, home });
 }
 
