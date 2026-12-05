@@ -32,6 +32,10 @@ function compare(ref, other, where, errors) {
     errors.push(`${where}: wrong type`);
   } else if (typeof ref === 'string' && ref.trim() !== '' && other.trim() === '') {
     errors.push(`${where}: empty translation`);
+  } else if (typeof ref === 'string') {
+    // CR-10: a translation must keep the same {placeholders} as English, e.g. {email}, {min}, {year}.
+    const ph = (x) => (x.match(/\{\w+\}/g) || []).sort().join(',');
+    if (ph(ref) !== ph(other)) errors.push(`${where}: placeholders ${ph(other) || 'none'} differ from en (${ph(ref)})`);
   }
 }
 const errors = [];

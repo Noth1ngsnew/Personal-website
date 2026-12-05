@@ -62,19 +62,19 @@
     "statsLabel": "In numbers",
     "stats": [
       {
-        "n": 3,
+        "key": "year",
         "label": "year at KBTU"
       },
       {
-        "n": 21,
+        "key": "subjects",
         "label": "subjects completed"
       },
       {
-        "n": 2,
+        "key": "projects",
         "label": "team projects"
       },
       {
-        "n": 3,
+        "key": "languages",
         "label": "languages on this site"
       }
     ]
@@ -109,27 +109,33 @@
         "items": [
           {
             "name": "Principles of Programming I",
-            "text": "Programming fundamentals: variables, control flow, functions, arrays and problem solving."
+            "text": "Programming fundamentals: variables, control flow, functions, arrays and problem solving.",
+            "repeat": false
           },
           {
             "name": "Calculus 1",
-            "text": "Limits, continuity, derivatives and their applications, and an introduction to integrals."
+            "text": "Limits, continuity, derivatives and their applications, and an introduction to integrals.",
+            "repeat": false
           },
           {
             "name": "Linear Algebra for Engineers",
-            "text": "Vectors, matrices, systems of linear equations, determinants and eigenvalues."
+            "text": "Vectors, matrices, systems of linear equations, determinants and eigenvalues.",
+            "repeat": false
           },
           {
             "name": "Information and Communication Technologies",
-            "text": "Overview of hardware, software, networks, the internet and digital tools."
+            "text": "Overview of hardware, software, networks, the internet and digital tools.",
+            "repeat": false
           },
           {
             "name": "History of Kazakhstan",
-            "text": "The history of Kazakhstan from ancient times to the present."
+            "text": "The history of Kazakhstan from ancient times to the present.",
+            "repeat": false
           },
           {
             "name": "English (Intermediate, B1)",
-            "text": "Academic and everyday English, two semesters."
+            "text": "Academic and everyday English, two semesters.",
+            "repeat": false
           }
         ]
       },
@@ -139,23 +145,28 @@
         "items": [
           {
             "name": "Principles of Programming II",
-            "text": "Continued programming: working with data structures in code and writing larger programs."
+            "text": "Continued programming: working with data structures in code and writing larger programs.",
+            "repeat": false
           },
           {
             "name": "Discrete Structures",
-            "text": "Logic, sets, relations, combinatorics and graphs for computer science."
+            "text": "Logic, sets, relations, combinatorics and graphs for computer science.",
+            "repeat": false
           },
           {
             "name": "Calculus 2",
-            "text": "Integration techniques, applications of integrals, sequences and series."
+            "text": "Integration techniques, applications of integrals, sequences and series.",
+            "repeat": false
           },
           {
             "name": "Socio-Political Studies",
-            "text": "Political science, sociology, cultural studies and psychology."
+            "text": "Political science, sociology, cultural studies and psychology.",
+            "repeat": false
           },
           {
             "name": "English (Intermediate, B1) (part 2)",
-            "text": "Academic and everyday English, two semesters."
+            "text": "Academic and everyday English, two semesters.",
+            "repeat": true
           }
         ]
       },
@@ -165,27 +176,33 @@
         "items": [
           {
             "name": "Algorithms and Data Structures",
-            "text": "Complexity analysis, sorting and searching, lists, stacks, queues, trees, heaps, hash tables and graph algorithms."
+            "text": "Complexity analysis, sorting and searching, lists, stacks, queues, trees, heaps, hash tables and graph algorithms.",
+            "repeat": false
           },
           {
             "name": "Databases",
-            "text": "The relational model, ER modelling, SQL, normalisation, transactions and indexes."
+            "text": "The relational model, ER modelling, SQL, normalisation, transactions and indexes.",
+            "repeat": false
           },
           {
             "name": "Computer Systems Architecture",
-            "text": "How a computer works inside: data representation, processor, memory and input/output."
+            "text": "How a computer works inside: data representation, processor, memory and input/output.",
+            "repeat": false
           },
           {
             "name": "Statistics",
-            "text": "Descriptive statistics, probability distributions, estimation and hypothesis testing."
+            "text": "Descriptive statistics, probability distributions, estimation and hypothesis testing.",
+            "repeat": false
           },
           {
             "name": "Russian Language",
-            "text": "Russian for academic and professional communication."
+            "text": "Russian for academic and professional communication.",
+            "repeat": false
           },
           {
             "name": "Physical Education",
-            "text": "Physical training, two semesters."
+            "text": "Physical training, two semesters.",
+            "repeat": false
           }
         ]
       },
@@ -195,27 +212,33 @@
         "items": [
           {
             "name": "Web Development",
-            "text": "Building web applications: front end, back end and working with APIs."
+            "text": "Building web applications: front end, back end and working with APIs.",
+            "repeat": false
           },
           {
             "name": "Introduction to Machine Learning",
-            "text": "Supervised and unsupervised learning: regression, classification, clustering and model evaluation."
+            "text": "Supervised and unsupervised learning: regression, classification, clustering and model evaluation.",
+            "repeat": false
           },
           {
             "name": "Object-Oriented Programming and Design",
-            "text": "Classes, inheritance, interfaces and design principles for maintainable code."
+            "text": "Classes, inheritance, interfaces and design principles for maintainable code.",
+            "repeat": false
           },
           {
             "name": "IT Infrastructure and Computer Networks",
-            "text": "Network models and protocols, addressing and how IT infrastructure is organised."
+            "text": "Network models and protocols, addressing and how IT infrastructure is organised.",
+            "repeat": false
           },
           {
             "name": "Professional Kazakh (C2)",
-            "text": "Kazakh for professional and academic communication."
+            "text": "Kazakh for professional and academic communication.",
+            "repeat": false
           },
           {
             "name": "Physical Education (part 2)",
-            "text": "Physical training, two semesters."
+            "text": "Physical training, two semesters.",
+            "repeat": true
           }
         ]
       }
@@ -290,7 +313,7 @@
         "text": "My target is an overall IELTS band score of 7.5, to meet the English requirements of international master's programmes."
       }
     ],
-    "ringLabel": "IELTS target: 7.5 out of 9"
+    "ringLabel": "IELTS target: {score} out of {max}"
   },
   "contact": {
     "lead": "The best way to reach me is by e-mail or LinkedIn.",
@@ -313,7 +336,8 @@
     ],
     "copy": "Copy",
     "copied": "E-mail copied",
-    "copyFail": "Copy is blocked here, please select the address instead"
+    "copyFail": "Copy is blocked here, please select the address instead",
+    "copyLabel": "Copy e-mail address"
   },
   "notFound": {
     "title": "Page not found",

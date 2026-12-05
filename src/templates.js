@@ -33,12 +33,13 @@ function externalLink(href, label, t, cls = '') {
   return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}<span class="sr-only"> (${esc(t.ui.newTab)})</span></a>`;
 }
 
-function alternates(site, slug, prefix) {
+function alternates(site, slug, prefix, lang) {
   const url = (code) => site.baseUrl
     ? `${site.baseUrl.replace(/\/$/, '')}/${code}/${slug}.html`
     : `${prefix}${code}/${slug}.html`;
   const links = site.languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${esc(url(l.code))}">`);
   links.push(`<link rel="alternate" hreflang="x-default" href="${esc(site.baseUrl ? site.baseUrl.replace(/\/$/, '') + '/' : prefix + 'index.html')}">`);
+  if (site.baseUrl && lang) links.unshift(`<link rel="canonical" href="${esc(url(lang))}">`); // CR-07
   return links.join('\n  ');
 }
 
@@ -93,7 +94,7 @@ function footer({ t, site }) {
 }
 
 // ---------- sections (shared by Home and the inner pages) ----------
-// On Home each section gets an h2, intro and a link to its page; on its own page the page hero carries the h1.
+// On Home each section gets an h2 and an intro; on its own page the page hero carries the h1 instead.
 
 function sectionWrap({ id, title, intro, body, home }) {
   const headPart = home ? `<h2 id="h-${id}" class="reveal">${title}</h2><p class="intro reveal">${intro}</p>` : '';
@@ -168,12 +169,14 @@ function secActivities({ t, home }) {
   return sectionWrap({ id: 'activities', title: esc(t.nav.activities), intro: esc(a.lead), body, home });
 }
 
-function secPlans({ t, home }) {
+function secPlans({ t, site, home }) {
   const p = t.plans;
+  const { target, max } = site.ielts;
+  const offset = (1 - target / max).toFixed(3); // CR-09: ring fill computed from the score
   const [masters, ielts] = p.items;
   const body = `
       <div class="next reveal">
-        <div class="ring" role="img" aria-label="${esc(p.ringLabel)}"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fgc" cx="60" cy="60" r="52" pathLength="1"/></svg><b aria-hidden="true">7.5</b></div>
+        <div class="ring" role="img" aria-label="${fmt(p.ringLabel, { score: target, max })}"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fgc" cx="60" cy="60" r="52" pathLength="1" stroke-dashoffset="${offset}" data-offset="${offset}"/></svg><b aria-hidden="true">${target}</b></div>
         <div><${home ? 'h3' : 'h2'} class="ntitle">${esc(masters.title)}</${home ? 'h3' : 'h2'}><p>${esc(masters.text)}</p><${home ? 'h3' : 'h2'} class="ntitle mt">${esc(ielts.title)}</${home ? 'h3' : 'h2'}><p>${esc(ielts.text)}</p></div>
       </div>`;
   return sectionWrap({ id: 'plans', title: esc(t.nav.plans), intro: esc(p.lead), body, home });
@@ -183,7 +186,7 @@ function secContact({ t, site, home }) {
   const c = t.contact;
   const email = site.contacts.email;
   const links = `<div class="links">
-          <div class="lk"><div><p class="small">${esc(c.emailLabel)}</p><a href="mailto:${esc(email)}">${esc(email)}</a></div><button class="copy" type="button" data-copy="${esc(email)}" data-ok="${esc(c.copied)}" data-fail="${esc(c.copyFail)}">${esc(c.copy)}</button></div>
+          <div class="lk"><div><p class="small">${esc(c.emailLabel)}</p><a href="mailto:${esc(email)}">${esc(email)}</a></div><button class="copy" type="button" aria-label="${esc(c.copyLabel)}" data-copy="${esc(email)}" data-ok="${esc(c.copied)}" data-fail="${esc(c.copyFail)}">${esc(c.copy)}</button></div>
           <div class="lk"><div><p class="small">LinkedIn</p>${externalLink(site.contacts.linkedin, esc(displayUrl(site.contacts.linkedin)), t)}</div></div>
           <div class="lk"><div><p class="small">GitHub</p>${externalLink(site.contacts.github, esc(displayUrl(site.contacts.github)), t)}</div></div>
         </div>`;
@@ -216,7 +219,10 @@ const sections = { projects: secProjects, education: secEducation, activities: s
 
 function homeBody({ t, site }) {
   const h = t.home;
-  const stats = h.stats.map((s) => `<div><b data-count="${s.n}">${s.n}</b><span>${esc(s.label)}</span></div>`).join('');
+  // CR-09: numbers come from the data, not typed by hand. Repeat courses (part 2) are not new subjects.
+  const subjects = t.education.semesters.reduce((n, sem) => n + sem.items.filter((x) => !x.repeat).length, 0);
+  const values = { year: site.yearOfStudy, subjects, projects: site.projects.length, languages: site.languages.length };
+  const stats = h.stats.map((s) => `<div><b data-count="${values[s.key]}">${values[s.key]}</b><span>${esc(s.label)}</span></div>`).join('');
   return `
   <section class="hero">
     <div class="col">
@@ -242,7 +248,7 @@ function innerBody({ t, site, slug }) {
 
 function page({ lang, t, site, slug }) {
   const m = t.meta[slug];
-  return `${head({ lang, title: m.title, description: m.description, assets: '../assets/', extra: alternates(site, slug, '../') })}
+  return `${head({ lang, title: m.title, description: m.description, assets: '../assets/', extra: alternates(site, slug, '../', lang) })}
 <body>
 ${header({ lang, t, site, slug })}
 <main id="main" tabindex="-1">${slug === 'index' ? homeBody({ t, site }) : innerBody({ t, site, slug })}
