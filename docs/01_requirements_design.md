@@ -66,7 +66,7 @@
 | NFR-03 | Accessibility | WCAG 2.1 AA basics: text contrast ≥ 4.5:1, all controls keyboard-reachable with visible focus, "skip to content" link, alt text on images, correct `lang` attribute, animations disabled under `prefers-reduced-motion`. Lighthouse Accessibility ≥ 95. |
 | NFR-04 | Privacy | No phone number, home address, date of birth, ID numbers, grades or documents; no cookies set by the site, no analytics or third-party trackers. |
 | NFR-05 | Security | Site served only over HTTPS (HTTP → HTTPS redirect); no secrets in the repository; no server-side processing of visitor input; no third-party runtime scripts; basic security headers (nosniff, referrer policy) where the host allows. |
-| NFR-06 | Performance | No external fonts or frameworks; each page under 150 KB transferred (excluding the host's security check); Lighthouse Performance ≥ 90 (local build, mobile). |
+| NFR-06 | Performance | No external (third-party) fonts, frameworks or CDNs; first visit to any page ≤ 200 KB transferred, including self-hosted fonts (excluding the host's security check); Lighthouse Performance ≥ 90 (mobile). *Changed in iteration 1 from "150 KB, system fonts" — see DD-03.* |
 | NFR-07 | Maintainability | All text lives in `content/*.json`, separate from templates and CSS; one command (`node build.js`) regenerates the site; a missing translation key stops the build. README and AGENTS.md document the workflow. |
 | NFR-08 | Compatibility & encoding | Works in current Chrome, Firefox, Edge and mobile Chrome/Safari; all pages UTF-8 so Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) display correctly on the deployed site. |
 
@@ -155,7 +155,7 @@
 | Privacy statement | Contact | ✔ | ✔ | ✔ | Written for this site |
 | Icons (GitHub, LinkedIn, e-mail, menu) | All | — | — | — | Simple inline SVG drawn for this project; no logos copied |
 | Favicon "DS" monogram | All | — | — | — | Created for this project |
-| Fonts | All | — | — | — | System fonts of the visitor's device (nothing downloaded) |
+| Fonts | All | — | — | — | Literata and Golos Text, SIL OFL 1.1, self-hosted |
 | Photographs | — | — | — | — | **None used** in this release |
 
 No photographs, certificates or third-party images are published, so no external ownership needs clearing. FC Barcelona is mentioned only by name; no club logo is used.
@@ -286,10 +286,12 @@ Source: `docs/diagrams/sitemap.mmd`. The six main pages exist under `/kk/`, `/ru
 *Chosen because:* the free host restricts outgoing mail; no visitor data is stored or processed on the server; no SMTP password/secret is needed; no spam-bot endpoint to protect.
 *Trade-off:* the visitor needs an e-mail app or webmail handler; the site cannot confirm delivery. Mitigated by also showing the e-mail address as plain text with a copy-friendly link.
 
-**DD-03 — Plain CSS with custom properties and system fonts instead of a CSS framework.**
-*Alternative:* Bootstrap or Tailwind via CDN.
-*Chosen because:* tiny page weight, no third-party requests, no licence tracking for runtime code, system fonts reliably include Kazakh Cyrillic letters.
-*Trade-off:* more hand-written CSS; fewer ready-made components.
+**DD-03 — Plain CSS (no framework) with two self-hosted typefaces.**
+*Alternatives:* Bootstrap or Tailwind via CDN; system fonts only; Google Fonts CDN.
+*Chosen:* hand-written CSS with custom properties, and two SIL-OFL typefaces served from the site itself — Literata (headings) and Golos Text (body).
+*Why:* the first version used system fonts and a card layout, which looked like a generic template. The redesign gives the site its own identity (a "book page" layout matching the owner's interest in reading, recitation and language). Self-hosting avoids third-party requests (NFR-04, NFR-05).
+*Verification:* every candidate font was checked with fontTools for the Kazakh letters ә ғ қ ң ө ұ ү һ і. **Unbounded** (first choice for headings) and **Manrope** were rejected because they lack them; Literata and Golos Text pass.
+*Trade-off:* first visit to a Kazakh page grows from ~25 KB to ~160 KB (fonts are cached for later pages), so NFR-06 was relaxed from 150 KB to 200 KB.
 
 ### 3.6 Reuse and licences
 
@@ -297,8 +299,10 @@ Source: `docs/diagrams/sitemap.mmd`. The six main pages exist under `/kk/`, `/ru
 |---|---|---|
 | Node.js runtime (build only) | Runs `build.js` | MIT (not shipped to visitors) |
 | Mermaid (diagram rendering, docs only) | Renders `.mmd` diagrams for the report | MIT |
+| Literata typeface (woff2 subsets, via Fontsource) | Headings | SIL Open Font License 1.1 — `src/assets/fonts/OFL-Literata.txt` |
+| Golos Text typeface (woff2 subsets, via Fontsource) | Body text | SIL Open Font License 1.1 — `src/assets/fonts/OFL-GolosText.txt` |
 | Inline SVG icons | Drawn for this project | Project's MIT licence |
 | Website code (HTML/CSS/JS/build) | This repository | MIT |
 | Website text content | Personal content | © 2026 Danial Skabekov, all rights reserved |
 
-No third-party code or libraries are delivered to visitors.
+No third-party code is delivered to visitors; the only reused assets are the two OFL fonts, served from the site's own domain.

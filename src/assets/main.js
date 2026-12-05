@@ -38,7 +38,6 @@
     }
 
     initMenu();
-    initReveal();
     initContactForm();
   });
 
@@ -58,22 +57,6 @@
         btn.focus();
       }
     });
-  }
-
-  function initReveal() {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) return; // content simply stays visible
-    var items = document.querySelectorAll('.reveal');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
-    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
-    root.classList.add('reveal-ready');
   }
 
   // FR-10: validate, then open a mailto: draft. Nothing is sent to a server.

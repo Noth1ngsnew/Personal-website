@@ -66,7 +66,7 @@ items than `en.json`, or has an empty translation.
   description per language; works without JavaScript. Cost: build step, 18 files.
 - **mailto contact form** (not PHP mail): nothing stored or sent by the server, no secrets,
   free host restricts mail. Cost: visitor needs an e-mail app.
-- **Plain CSS + system fonts** (no framework): small, no third-party requests, full Kazakh glyph support.
+- **Plain CSS + two self-hosted OFL fonts** (Literata, Golos Text): own identity, no third-party requests; fonts verified to contain all Kazakh letters (Unbounded and Manrope were rejected for missing them).
 
 Details: `docs/01_requirements_design.md`.
 
@@ -74,5 +74,6 @@ Details: `docs/01_requirements_design.md`.
 
 - Website code (HTML templates, CSS, JavaScript, build and test scripts): **MIT** — see `LICENSE`.
 - Text content in `content/` and the personal information it contains: © 2026 Danial Skabekov, all rights reserved.
-- No third-party code, fonts or images are shipped to visitors. Icons and favicon were drawn for this project.
+- Fonts: Literata and Golos Text, SIL Open Font License 1.1 (licence texts in `src/assets/fonts/`).
+- No third-party code or images are shipped to visitors. Icons and favicon were drawn for this project.
 - Dev-only tools (not shipped): Node.js (MIT), Playwright (Apache-2.0), axe-core (MPL-2.0), Mermaid (MIT).
