@@ -76,6 +76,47 @@ function footer({ t, site }) {
 </footer>`;
 }
 
+
+// ---------- the landscape: one sky over every page ----------
+// Stops sit at x = 200 / 600 / 1000 of 1200, i.e. the centres of three equal columns,
+// so the HTML list under the picture lines up with the dots at every width.
+const ROUTE = 'M200 372 C330 366 470 350 600 338 S860 318 1000 310';
+function scene({ withRoute = true } = {}) {
+  const stars = [[90, 60], [210, 120], [330, 40], [470, 95], [560, 30], [700, 80], [820, 45], [1080, 70], [1150, 140], [640, 150], [380, 170]]
+    .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.6 : 2.4}"/>`).join('');
+  return `<svg class="scene-art" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="stop-sky"/><stop offset="1" class="stop-horizon"/>
+        </linearGradient>
+        <mask id="route-mask"><path class="route-draw" d="${ROUTE}" pathLength="1"/></mask>
+      </defs>
+      <rect width="1200" height="400" fill="url(#sky-grad)"/>
+      <g class="stars">${stars}</g>
+      <circle class="sun" cx="930" cy="222" r="62"/>
+      <path class="far" d="M0 262 L80 222 L150 244 L250 178 L340 232 L420 204 L520 250 L610 192 L700 238 L790 206 L880 246 L980 196 L1080 238 L1200 208 V400 H0Z"/>
+      <path class="mid" d="M0 300 C120 272 220 292 320 270 S520 302 640 278 S860 252 980 284 S1140 272 1200 264 V400 H0Z"/>
+      <path class="ground" d="M0 334 C200 316 380 338 600 324 S1000 302 1200 318 V400 H0Z"/>
+      <path class="ground2" d="M0 384 C260 366 520 390 760 372 S1080 362 1200 370 V400 H0Z"/>
+      ${withRoute ? `<path class="route" d="${ROUTE}" mask="url(#route-mask)"/>
+      <circle class="stop" cx="200" cy="372" r="10"/><circle class="stop" cx="600" cy="338" r="9"/><circle class="stop stop-next" cx="1000" cy="310" r="8"/>` : ''}
+    </svg>`;
+}
+
+// A thin ridge that closes the sky band on inner pages.
+const ridge = () => `<svg class="ridge" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="far" d="M0 52 L90 26 L170 44 L270 12 L360 40 L450 24 L540 50 L640 18 L740 46 L830 28 L930 50 L1030 20 L1120 42 L1200 30 V90 H0Z"/>
+      <path class="mid" d="M0 66 C150 50 300 68 450 58 S760 44 900 60 S1100 54 1200 50 V90 H0Z"/>
+      <path class="ground" d="M0 80 C240 70 480 84 720 76 S1060 70 1200 74 V90 H0Z"/>
+    </svg>`;
+
+const pageHead = (title, lead) => `
+    <header class="page-head bleed sky">
+      <div class="wrap"><h1>${title}</h1></div>
+      ${ridge()}
+    </header>
+    <p class="lead page-lead">${lead}</p>`;
+
 // ---------- page bodies ----------
 // Layout device: each section is a "row" — serif heading in the left margin, content on the right.
 
@@ -96,10 +137,13 @@ const bodies = {
     const sections = site.pages.filter((p) => p !== 'index').map((p) => `
         <li><a href="${p}.html">${esc(t.nav[p])}</a><p>${esc(h.cards[p])}</p></li>`).join('');
     return `
-    <section class="hero">
-      <h1 class="hero-name">${esc(t.name)}</h1>
-      <p class="hero-lead">${esc(h.lead)}</p>
+    <section class="hero bleed" aria-labelledby="hero-name">
+      <div class="sky"><div class="wrap"><h1 class="hero-name" id="hero-name">${esc(t.name)}</h1></div></div>
+      <div class="scene">${scene()}</div>
+      <h2 class="sr-only">${esc(h.journeyTitle)}</h2>
+      <ol class="journey wrap">${h.journey.map((j) => `<li><span class="place">${esc(j.place)}</span><span class="note">${esc(j.note)}</span></li>`).join('')}</ol>
     </section>
+    <p class="lead hero-lead">${esc(h.lead)}</p>
     ${row('glance-title', esc(h.glanceTitle), `<dl class="facts">${glance}</dl>`)}
     ${row('sections-title', esc(h.sectionsTitle), `<ul class="index-list">${sections}
       </ul>`)}`;
@@ -109,7 +153,7 @@ const bodies = {
     const e = t.education;
     const subjects = e.subjects.map((s) => `<li><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join('');
     return `
-    <header class="page-head"><h1>${esc(t.nav.education)}</h1><p class="lead">${esc(e.lead)}</p></header>
+    ${pageHead(esc(t.nav.education), esc(e.lead))}
     ${row('uni-title', esc(e.universityTitle), `<p class="entry-title">${esc(e.university.name)}</p><p>${esc(e.university.detail)}</p>`)}
     ${row('school-title', esc(e.schoolTitle), `<p class="entry-title">${esc(e.school.name)}</p><p>${esc(e.school.detail)}</p>`)}
     ${row('subjects-title', esc(e.subjectsTitle), `<ul class="subjects">${subjects}</ul>`)}`;
@@ -118,7 +162,7 @@ const bodies = {
   activities({ t }) {
     const a = t.activities;
     return `
-    <header class="page-head"><h1>${esc(t.nav.activities)}</h1><p class="lead">${esc(a.lead)}</p></header>
+    ${pageHead(esc(t.nav.activities), esc(a.lead))}
     ${row('hobbies-title', esc(a.hobbiesTitle), `<ul class="plain-list">${a.hobbies.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>`)}
     ${row('achievements-title', esc(a.achievementsTitle), datedList(a.achievements))}
     ${row('extra-title', esc(a.extraTitle), datedList(a.extra))}`;
@@ -134,14 +178,14 @@ const bodies = {
         <p>${externalLink(proj.url, `${icon.code}<span>${esc(p.repoLink)}</span>`, t, 'text-button')}</p>`, 'project');
     }).join('');
     return `
-    <header class="page-head"><h1>${esc(t.nav.projects)}</h1><p class="lead">${esc(p.lead)}</p></header>
+    ${pageHead(esc(t.nav.projects), esc(p.lead))}
     ${items}`;
   },
 
   plans({ t }) {
     const p = t.plans;
     return `
-    <header class="page-head"><h1>${esc(t.nav.plans)}</h1><p class="lead">${esc(p.lead)}</p></header>
+    ${pageHead(esc(t.nav.plans), esc(p.lead))}
     ${p.items.map((i, n) => row(`plan-${n}`, esc(i.title), `<p>${esc(i.text)}</p>`)).join('')}`;
   },
 
@@ -172,7 +216,7 @@ const bodies = {
           <p class="status" role="status" aria-live="polite"></p>
         </form>`;
     return `
-    <header class="page-head"><h1>${esc(t.nav.contact)}</h1><p class="lead">${esc(c.lead)}</p></header>
+    ${pageHead(esc(t.nav.contact), esc(c.lead))}
     ${row('links-title', esc(c.linksTitle), links)}
     ${row('form-title', esc(c.formTitle), form)}
     <div id="privacy">${row('privacy-title', esc(c.privacyTitle), c.privacy.map((p) => `<p>${esc(p)}</p>`).join('\n        '))}</div>`;
@@ -199,10 +243,11 @@ function root({ site, all }) {
         <p lang="${l.code}">${esc(all[l.code].root.greeting)}</p></li>`).join('');
   return `${head({ lang: 'kk', title: `${all.en.name} — ${all.kk.name}`, description: all.en.meta.index.description, assets: 'assets/', extra: alternates(site, 'index', '') })}
 <body class="solo">
-<main id="main" class="wrap solo-main">
-  <h1 class="hero-name"><span lang="kk">${esc(all.kk.name)}</span><span lang="en">${esc(all.en.name)}</span></h1>
-  <ul class="choices">${choices}
-  </ul>
+<main id="main" class="solo-main">
+  <div class="sky"><div class="wrap"><h1 class="hero-name"><span lang="kk">${esc(all.kk.name)}</span><span lang="en">${esc(all.en.name)}</span></h1></div></div>
+  <div class="scene">${scene({ withRoute: false })}</div>
+  <div class="wrap"><ul class="choices">${choices}
+  </ul></div>
 </main>
 </body>
 </html>
@@ -218,11 +263,11 @@ function notFound({ site, all }) {
   }).join('\n    ');
   return `${head({ lang: 'en', title: `404 — ${all.en.notFound.title}`, description: all.en.notFound.text, assets: '/assets/' })}
 <body class="solo">
-<main id="main" class="wrap solo-main">
-  <h1 class="hero-name">404</h1>
-  <ul class="choices">
+<main id="main" class="solo-main">
+  <div class="sky"><div class="wrap"><h1 class="hero-name">404</h1></div>${ridge()}</div>
+  <div class="wrap"><ul class="choices">
     ${blocks}
-  </ul>
+  </ul></div>
 </main>
 </body>
 </html>

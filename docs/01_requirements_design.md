@@ -306,3 +306,7 @@ Source: `docs/diagrams/sitemap.mmd`. The six main pages exist under `/kk/`, `/ru
 | Website text content | Personal content | © 2026 Danial Skabekov, all rights reserved |
 
 No third-party code is delivered to visitors; the only reused assets are the two OFL fonts, served from the site's own domain.
+
+### 3.7 Visual concept (iteration 1, redesign v2)
+**"The route."** The home page is an illustrated Kazakh landscape (Karatau-like ridges, ochre steppe, rising sun) with a dotted path and three ordered stops — Taraz (school) → Almaty (KBTU) → abroad (master's, next step) — telling the owner's real story. The labels under the picture are an HTML ordered list (translated, readable by screen readers); the SVG itself is decorative (`aria-hidden`). Inner pages open under the same sky and close it with a ridge, so every page belongs to the same place. Dark mode is the same scene at night: the sun becomes a moon and stars appear. Motion: one sequence on the home page only (name settles, route draws, stops appear), disabled under `prefers-reduced-motion`.
+*Rejected in review:* card grid, all-caps eyebrow labels, arrows on links, "01/02" numbering for non-sequences and fade-in on every section — all generic template patterns.

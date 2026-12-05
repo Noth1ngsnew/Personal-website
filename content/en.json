@@ -67,7 +67,22 @@
       "projects": "Librarium and AlmaPass, with links to the code.",
       "plans": "Where I want to go next.",
       "contact": "How to reach me, and a short privacy note."
-    }
+    },
+    "journeyTitle": "My route",
+    "journey": [
+      {
+        "place": "Taraz",
+        "note": "School-gymnasium"
+      },
+      {
+        "place": "Almaty",
+        "note": "KBTU, Information Systems"
+      },
+      {
+        "place": "Abroad",
+        "note": "Master's degree — next step"
+      }
+    ]
   },
   "education": {
     "lead": "My studies so far — from school in Taraz to Information Systems at KBTU.",
