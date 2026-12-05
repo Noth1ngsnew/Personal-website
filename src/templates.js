@@ -1,5 +1,6 @@
 'use strict';
-// HTML templates. All visible text comes from content/*.json (t) or content/site.json (site).
+// HTML templates (design F: top-to-bottom, soft navy, Inter).
+// All visible text comes from content/*.json (t) or content/site.json (site).
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -8,17 +9,28 @@ const esc = (s) => String(s)
 // Replace {key} placeholders, then escape.
 const fmt = (s, vars = {}) => esc(String(s).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)));
 
-const icon = {
-  mail: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>',
-  code: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>',
-  person: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.8-2 2-3 3.5-3s2.7 1 3.5 3M15 10h3M15 14h3"/></svg>',
-  menu: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-};
-
 const displayUrl = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
+const svg = (body, cls = 'icon') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
+const icon = {
+  sun: svg('<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+  up: svg('<path d="M12 19V5M5 12l7-7 7 7"/>'),
+  ball: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/>'),
+  code: svg('<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>'),
+  film: svg('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 6l2 4M12 6l2 4M17 6l2 4"/>'),
+  book: svg('<path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/>'),
+};
+const hobbyIcons = [icon.ball, icon.code, icon.film, icon.book];
+
+// Decorative app previews for the project cards (aria-hidden; text inside is not content).
+const mocks = {
+  librarium: `<svg viewBox="0 0 320 210" aria-hidden="true" focusable="false"><rect width="320" height="210" rx="14" fill="#0e1729"/><rect width="320" height="26" rx="14" fill="#1a2742"/><circle cx="16" cy="13" r="4" fill="#3c5078"/><circle cx="30" cy="13" r="4" fill="#3c5078"/><circle cx="44" cy="13" r="4" fill="#3c5078"/><rect x="20" y="44" width="46" height="66" rx="5" fill="#7cc4ff"/><rect x="78" y="48" width="120" height="9" rx="4" fill="#d7e2f3"/><rect x="78" y="64" width="80" height="7" rx="3" fill="#5f7398"/><rect x="78" y="86" width="200" height="8" rx="4" fill="#263655"/><rect x="78" y="86" width="128" height="8" rx="4" fill="#7cc4ff"/><rect x="78" y="100" width="60" height="6" rx="3" fill="#3c5078"/><g fill="#f2c45a"><path d="M24 136l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M48 136l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M72 136l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></g><rect x="20" y="172" width="70" height="20" rx="10" fill="#1f3a5e"/><rect x="98" y="172" width="70" height="20" rx="10" fill="#1f3a5e"/><rect x="176" y="172" width="80" height="20" rx="10" fill="#1f3a5e"/></svg>`,
+  almapass: `<svg viewBox="0 0 320 210" aria-hidden="true" focusable="false"><rect width="320" height="210" rx="14" fill="#0e1729"/><rect width="320" height="26" rx="14" fill="#1a2742"/><circle cx="16" cy="13" r="4" fill="#3c5078"/><circle cx="30" cy="13" r="4" fill="#3c5078"/><circle cx="44" cy="13" r="4" fill="#3c5078"/><rect x="18" y="40" width="88" height="70" rx="8" fill="#1f3a5e"/><rect x="116" y="40" width="88" height="70" rx="8" fill="#1f3a5e"/><rect x="214" y="40" width="88" height="70" rx="8" fill="#1f3a5e"/><rect x="26" y="90" width="50" height="7" rx="3" fill="#d7e2f3"/><rect x="124" y="90" width="50" height="7" rx="3" fill="#d7e2f3"/><rect x="222" y="90" width="50" height="7" rx="3" fill="#d7e2f3"/><rect x="18" y="124" width="74" height="74" rx="8" fill="#fff"/><g fill="#0e1729"><rect x="26" y="132" width="18" height="18"/><rect x="66" y="132" width="18" height="18"/><rect x="26" y="172" width="18" height="18"/><rect x="50" y="156" width="8" height="8"/><rect x="62" y="168" width="8" height="8"/><rect x="74" y="178" width="8" height="8"/></g><polygon points="150,130 176,145 176,175 150,190 124,175 124,145" fill="none" stroke="#7cc4ff" stroke-width="3"/><circle cx="150" cy="160" r="8" fill="#7cc4ff"/><rect x="196" y="140" width="106" height="12" rx="6" fill="#263655"/><rect x="196" y="140" width="70" height="12" rx="6" fill="#f2c45a"/><rect x="196" y="164" width="60" height="7" rx="3" fill="#3c5078"/></svg>`,
+};
+
 function externalLink(href, label, t, cls = '') {
-  return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}<span class="sr-only"> (${esc(t.ui.newTab)})</span></a>`;
+  return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}<span class="sr-only"> (${esc(t.ui.newTab)})</span></a>`;
 }
 
 function alternates(site, slug, prefix) {
@@ -38,7 +50,8 @@ function head({ lang, title, description, assets, extra = '' }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#111b2e">
   <link rel="icon" href="${assets}favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${assets}styles.css">
   <script src="${assets}main.js"></script>
@@ -48,24 +61,25 @@ function head({ lang, title, description, assets, extra = '' }) {
 
 function header({ lang, t, site, slug }) {
   const nav = site.pages.map((p) => `<li><a href="${p}.html"${p === slug ? ' aria-current="page"' : ''}>${esc(t.nav[p])}</a></li>`).join('');
-  const langs = site.languages.map((l) => {
-    const current = l.code === lang;
-    return `<li><a href="../${l.code}/${slug}.html" hreflang="${l.code}" lang="${l.code}" title="${esc(l.name)}" data-lang="${l.code}"${current ? ' aria-current="true"' : ''}>${esc(l.short)}</a></li>`;
-  }).join('');
+  const langs = site.languages.map((l) => `<li><a href="../${l.code}/${slug}.html" hreflang="${l.code}" lang="${l.code}" title="${esc(l.name)}" data-lang="${l.code}"${l.code === lang ? ' aria-current="true"' : ''}>${esc(l.short)}</a></li>`).join('');
   return `<a class="skip-link" href="#main">${esc(t.ui.skip)}</a>
+<div class="progress" aria-hidden="true"></div>
 <header class="site-header">
-  <div class="wrap header-inner">
+  <div class="bar">
     <a class="brand" href="index.html">${esc(t.name)}</a>
-    <nav class="lang-switch" aria-label="${esc(t.ui.langLabel)}"><ul>${langs}</ul></nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">${icon.menu}<span>${esc(t.ui.menu)}</span></button>
     <nav id="site-nav" class="site-nav" aria-label="${esc(t.ui.mainNav)}"><ul>${nav}</ul></nav>
+    <div class="tools">
+      <nav class="lang-switch" aria-label="${esc(t.ui.langLabel)}"><ul>${langs}</ul></nav>
+      <button class="iconbtn theme-toggle" type="button" data-light="${esc(t.ui.themeToLight)}" data-dark="${esc(t.ui.themeToDark)}" aria-label="${esc(t.ui.themeToLight)}">${icon.sun}</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">${icon.menu}<span>${esc(t.ui.menu)}</span></button>
+    </div>
   </div>
 </header>`;
 }
 
 function footer({ t, site }) {
   return `<footer class="site-footer">
-  <div class="wrap footer-inner">
+  <div class="col footer-inner">
     <p>${fmt(t.ui.footerContent, { year: site.year })}</p>
     <ul class="footer-links">
       <li><a href="contact.html#privacy">${esc(t.ui.footerPrivacy)}</a></li>
@@ -73,135 +87,103 @@ function footer({ t, site }) {
       <li>${externalLink(site.contacts.linkedin, 'LinkedIn', t)}</li>
     </ul>
   </div>
-</footer>`;
+</footer>
+<button class="iconbtn to-top" type="button" aria-label="${esc(t.ui.toTop)}">${icon.up}</button>
+<div class="toast" role="status" aria-live="polite"></div>`;
 }
 
+// ---------- sections (shared by Home and the inner pages) ----------
+// On Home each section gets an h2, intro and a link to its page; on its own page the page hero carries the h1.
 
-// ---------- the landscape: one sky over every page ----------
-// Stops sit at x = 200 / 600 / 1000 of 1200, i.e. the centres of three equal columns,
-// so the HTML list under the picture lines up with the dots at every width.
-const ROUTE = 'M200 372 C330 366 470 350 600 338 S860 318 1000 310';
-function scene({ withRoute = true } = {}) {
-  const stars = [[90, 60], [210, 120], [330, 40], [470, 95], [560, 30], [700, 80], [820, 45], [1080, 70], [1150, 140], [640, 150], [380, 170]]
-    .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.6 : 2.4}"/>`).join('');
-  return `<svg class="scene-art" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" class="stop-sky"/><stop offset="1" class="stop-horizon"/>
-        </linearGradient>
-        <mask id="route-mask"><path class="route-draw" d="${ROUTE}" pathLength="1"/></mask>
-      </defs>
-      <rect width="1200" height="400" fill="url(#sky-grad)"/>
-      <g class="stars">${stars}</g>
-      <circle class="sun" cx="930" cy="222" r="62"/>
-      <path class="far" d="M0 262 L80 222 L150 244 L250 178 L340 232 L420 204 L520 250 L610 192 L700 238 L790 206 L880 246 L980 196 L1080 238 L1200 208 V400 H0Z"/>
-      <path class="mid" d="M0 300 C120 272 220 292 320 270 S520 302 640 278 S860 252 980 284 S1140 272 1200 264 V400 H0Z"/>
-      <path class="ground" d="M0 334 C200 316 380 338 600 324 S1000 302 1200 318 V400 H0Z"/>
-      <path class="ground2" d="M0 384 C260 366 520 390 760 372 S1080 362 1200 370 V400 H0Z"/>
-      ${withRoute ? `<path class="route" d="${ROUTE}" mask="url(#route-mask)"/>
-      <circle class="stop" cx="200" cy="372" r="10"/><circle class="stop" cx="600" cy="338" r="9"/><circle class="stop stop-next" cx="1000" cy="310" r="8"/>` : ''}
-    </svg>`;
+function sectionWrap({ id, title, intro, body, more, home }) {
+  const headPart = home ? `<h2 id="h-${id}" class="reveal">${title}</h2><p class="intro reveal">${intro}</p>` : '';
+  return `
+  <section class="s" ${home ? `aria-labelledby="h-${id}"` : `aria-label="${title}"`}>
+    <div class="col">${headPart}${body}${home && more ? `<p class="more reveal"><a href="${id}.html">${more}</a></p>` : ''}</div>
+  </section>`;
 }
 
-// A thin ridge that closes the sky band on inner pages.
-const ridge = () => `<svg class="ridge" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path class="far" d="M0 52 L90 26 L170 44 L270 12 L360 40 L450 24 L540 50 L640 18 L740 46 L830 28 L930 50 L1030 20 L1120 42 L1200 30 V90 H0Z"/>
-      <path class="mid" d="M0 66 C150 50 300 68 450 58 S760 44 900 60 S1100 54 1200 50 V90 H0Z"/>
-      <path class="ground" d="M0 80 C240 70 480 84 720 76 S1060 70 1200 74 V90 H0Z"/>
-    </svg>`;
-
-const pageHead = (title, lead) => `
-    <header class="page-head bleed sky">
-      <div class="wrap"><h1>${title}</h1></div>
-      ${ridge()}
-    </header>
-    <p class="lead page-lead">${lead}</p>`;
-
-// ---------- page bodies ----------
-// Layout device: each section is a "row" — serif heading in the left margin, content on the right.
-
-const row = (id, title, body, cls = '') => `
-    <section class="row ${cls}" aria-labelledby="${id}">
-      <h2 class="row-title" id="${id}">${title}</h2>
-      <div class="row-body">${body}</div>
-    </section>`;
-
-const datedList = (items) => `<ol class="dated">${items.map((i) => `
-        <li><p class="date">${esc(i.meta)}</p><div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></li>`).join('')}
-      </ol>`;
-
-const bodies = {
-  index({ t, site }) {
-    const h = t.home;
-    const glance = h.glance.map((g) => `<div><dt>${esc(g.label)}</dt><dd>${esc(g.text)}</dd></div>`).join('');
-    const sections = site.pages.filter((p) => p !== 'index').map((p) => `
-        <li><a href="${p}.html">${esc(t.nav[p])}</a><p>${esc(h.cards[p])}</p></li>`).join('');
+function secProjects({ t, site, home }) {
+  const p = t.projects;
+  const cards = site.projects.map((proj) => {
+    const tr = p.items[proj.id];
     return `
-    <section class="hero bleed" aria-labelledby="hero-name">
-      <div class="sky"><div class="wrap"><h1 class="hero-name" id="hero-name">${esc(t.name)}</h1></div></div>
-      <div class="scene">${scene()}</div>
-      <h2 class="sr-only">${esc(h.journeyTitle)}</h2>
-      <ol class="journey wrap">${h.journey.map((j) => `<li><span class="place">${esc(j.place)}</span><span class="note">${esc(j.note)}</span></li>`).join('')}</ol>
-    </section>
-    <p class="lead hero-lead">${esc(h.lead)}</p>
-    ${row('glance-title', esc(h.glanceTitle), `<dl class="facts">${glance}</dl>`)}
-    ${row('sections-title', esc(h.sectionsTitle), `<ul class="index-list">${sections}
-      </ul>`)}`;
-  },
+      <article class="pc reveal">
+        <div class="mock">${mocks[proj.id] || ''}</div>
+        <div class="info">
+          <p class="tag">${esc(tr.type)} · ${esc(p.kinds[proj.id])}</p>
+          <${home ? 'h3' : 'h2'} class="ptitle">${esc(proj.name)}</${home ? 'h3' : 'h2'}>
+          <p>${esc(tr.text)}</p>
+          <p class="sr-only">${esc(p.stackLabel)}:</p>
+          <ul class="chips">${proj.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+          <p class="go">${externalLink(proj.url, esc(p.repoLink), t)}</p>
+        </div>
+      </article>`;
+  }).join('');
+  return sectionWrap({ id: 'projects', title: esc(t.nav.projects), intro: esc(p.lead), body: `<div class="proj">${cards}</div>`, more: esc(t.home.more.projects), home });
+}
 
-  education({ t }) {
-    const e = t.education;
-    const subjects = e.groups.map((g) => `<li class="subject-group"><h3>${esc(g.title)}</h3><ul class="subjects">${g.items.map((s) => `<li><h4>${esc(s.name)}</h4><p>${esc(s.text)}</p></li>`).join('')}</ul></li>`).join('');
-    return `
-    ${pageHead(esc(t.nav.education), esc(e.lead))}
-    ${row('uni-title', esc(e.universityTitle), `<p class="entry-title">${esc(e.university.name)}</p><p>${esc(e.university.detail)}</p>`)}
-    ${row('school-title', esc(e.schoolTitle), `<p class="entry-title">${esc(e.school.name)}</p><p>${esc(e.school.detail)}</p>`)}
-    ${row('subjects-title', esc(e.subjectsTitle), `<ul class="subject-groups">${subjects}</ul>`)}
-    ${row('current-title', esc(e.currentTitle), `<ul class="plain-list">${e.current.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`)}`;
-  },
+function secEducation({ t, home }) {
+  const e = t.education;
+  const hl = home ? 'h3' : 'h2';
+  const cards = `<div class="edu reveal">
+        <div><p class="small">${esc(e.nowLabel)}</p><${hl} class="etitle">${esc(e.university.name)}</${hl}><p>${esc(e.university.detail)}</p></div>
+        <div><p class="small">${esc(e.schoolTitle)}</p><${hl} class="etitle">${esc(e.school.name)}</${hl}><p>${esc(e.school.detail)}</p></div>
+      </div>`;
+  if (home) return sectionWrap({ id: 'education', title: esc(t.nav.education), intro: esc(e.lead), body: cards, more: esc(t.home.more.education), home });
+  const groups = e.groups.map((g, i) => `
+        <details${i === 0 ? ' open' : ''}><summary><span>${esc(g.title)}</span><span class="cnt">${g.items.length}</span></summary>
+          <ul class="subj">${g.items.map((s) => `<li><h4>${esc(s.name)}</h4><p>${esc(s.text)}</p></li>`).join('')}</ul>
+        </details>`).join('');
+  const total = e.groups.reduce((n, g) => n + g.items.length, 0);
+  const body = `${cards}
+      <div class="acc reveal">
+        <h2 class="sub">${esc(e.subjectsTitle)} <span class="cnt">${total}</span></h2>
+        <p class="small">${esc(e.accHint)}</p>${groups}
+      </div>
+      <div class="now reveal"><h2 class="sub">${esc(e.currentTitle)}</h2><ul>${e.current.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>`;
+  return sectionWrap({ id: 'education', title: esc(t.nav.education), body, home });
+}
 
-  activities({ t }) {
-    const a = t.activities;
-    return `
-    ${pageHead(esc(t.nav.activities), esc(a.lead))}
-    ${row('hobbies-title', esc(a.hobbiesTitle), `<ul class="plain-list">${a.hobbies.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>`)}
-    ${row('achievements-title', esc(a.achievementsTitle), datedList(a.achievements))}
-    ${row('extra-title', esc(a.extraTitle), datedList(a.extra))}`;
-  },
+function secActivities({ t, home }) {
+  const a = t.activities;
+  const items = [...a.achievements, ...a.extra].map((i) => `
+        <li class="reveal"><p class="yr">${esc(i.meta)}</p><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></li>`).join('');
+  const hobbies = a.hobbies.map((h, i) => `<li>${hobbyIcons[i % hobbyIcons.length]}<span>${esc(h)}</span></li>`).join('');
+  const body = `
+      ${home ? '' : `<h2 class="sub reveal">${esc(a.achievementsTitle)} · ${esc(a.extraTitle)}</h2>`}
+      <ol class="tl">${items}
+      </ol>
+      <${home ? 'h3' : 'h2'} class="sub hob-title reveal">${esc(a.hobbiesLabel)}</${home ? 'h3' : 'h2'}>
+      <ul class="hob reveal">${hobbies}</ul>`;
+  return sectionWrap({ id: 'activities', title: esc(t.nav.activities), intro: esc(a.lead), body, more: esc(t.home.more.activities), home });
+}
 
-  projects({ t, site }) {
-    const p = t.projects;
-    const items = site.projects.map((proj) => {
-      const tr = p.items[proj.id];
-      return row(`proj-${proj.id}`, `${esc(proj.name)}${tr.type ? `<span class="row-note">${esc(tr.type)}</span>` : ''}`, `
-        <p>${esc(tr.text)}</p>
-        <p class="stack"><span>${esc(p.stackLabel)}:</span> ${proj.stack.map(esc).join(', ')}</p>
-        <p>${externalLink(proj.url, `${icon.code}<span>${esc(p.repoLink)}</span>`, t, 'text-button')}</p>`, 'project');
-    }).join('');
-    return `
-    ${pageHead(esc(t.nav.projects), esc(p.lead))}
-    ${items}`;
-  },
+function secPlans({ t, home }) {
+  const p = t.plans;
+  const [masters, ielts] = p.items;
+  const body = `
+      <div class="next reveal">
+        <div class="ring" role="img" aria-label="${esc(p.ringLabel)}"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fgc" cx="60" cy="60" r="52" pathLength="1"/></svg><b aria-hidden="true">7.5</b></div>
+        <div><${home ? 'h3' : 'h2'} class="ntitle">${esc(masters.title)}</${home ? 'h3' : 'h2'}><p>${esc(masters.text)}</p>${home ? '' : `<h2 class="ntitle mt">${esc(ielts.title)}</h2><p>${esc(ielts.text)}</p>`}</div>
+      </div>`;
+  return sectionWrap({ id: 'plans', title: esc(t.nav.plans), intro: esc(p.lead), body, more: esc(t.home.more.plans), home });
+}
 
-  plans({ t }) {
-    const p = t.plans;
-    return `
-    ${pageHead(esc(t.nav.plans), esc(p.lead))}
-    ${p.items.map((i, n) => row(`plan-${n}`, esc(i.title), `<p>${esc(i.text)}</p>`)).join('')}`;
-  },
-
-  contact({ t, site }) {
-    const c = t.contact;
-    const email = site.contacts.email;
-    const links = `<ul class="contact-list">
-          <li>${icon.mail}<div><p class="small">${esc(c.emailLabel)}</p><a href="mailto:${esc(email)}">${esc(email)}</a></div></li>
-          <li>${icon.person}<div><p class="small">LinkedIn</p>${externalLink(site.contacts.linkedin, esc(displayUrl(site.contacts.linkedin)), t)}</div></li>
-          <li>${icon.code}<div><p class="small">GitHub</p>${externalLink(site.contacts.github, esc(displayUrl(site.contacts.github)), t)}</div></li>
-        </ul>`;
-    const form = `<form id="contact-form" class="contact-form" action="mailto:${esc(email)}" method="post" enctype="text/plain"
+function secContact({ t, site, home }) {
+  const c = t.contact;
+  const email = site.contacts.email;
+  const links = `<div class="links">
+          <div class="lk"><div><p class="small">${esc(c.emailLabel)}</p><a href="mailto:${esc(email)}">${esc(email)}</a></div><button class="copy" type="button" data-copy="${esc(email)}" data-ok="${esc(c.copied)}" data-fail="${esc(c.copyFail)}">${esc(c.copy)}</button></div>
+          <div class="lk"><div><p class="small">LinkedIn</p>${externalLink(site.contacts.linkedin, esc(displayUrl(site.contacts.linkedin)), t)}</div></div>
+          <div class="lk"><div><p class="small">GitHub</p>${externalLink(site.contacts.github, esc(displayUrl(site.contacts.github)), t)}</div></div>
+        </div>`;
+  if (home) return sectionWrap({ id: 'contact', title: esc(t.nav.contact), intro: esc(c.lead), body: `<div class="ct ct-home reveal">${links}</div>`, more: esc(t.home.more.contact), home });
+  const form = `<form id="contact-form" class="contact-form" action="mailto:${esc(email)}" method="post" enctype="text/plain"
           data-email="${esc(email)}" data-min="${site.minMessageLength}"
           data-err-name="${esc(c.errName)}" data-err-message="${fmt(c.errMessage, { min: site.minMessageLength })}"
-          data-status="${fmt(c.status, { email })}" data-subject="${esc(c.mailSubject)}">
+          data-status="${fmt(c.status, { email })}" data-subject="${esc(c.mailSubject)}" aria-labelledby="form-title">
+          <h2 class="sub" id="form-title">${esc(c.formTitle)}</h2>
           <div class="field">
             <label for="cf-name">${esc(c.nameLabel)}</label>
             <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="cf-name-err">
@@ -213,23 +195,48 @@ const bodies = {
             <p class="error" id="cf-message-err" hidden></p>
           </div>
           <p class="small" id="cf-hint">${esc(c.formHint)}</p>
-          <button type="submit" class="button">${icon.mail}<span>${esc(c.submit)}</span></button>
+          <div><button type="submit" class="btn primary">${esc(c.submit)}</button></div>
           <p class="status" role="status" aria-live="polite"></p>
         </form>`;
-    return `
-    ${pageHead(esc(t.nav.contact), esc(c.lead))}
-    ${row('links-title', esc(c.linksTitle), links)}
-    ${row('form-title', esc(c.formTitle), form)}
-    <div id="privacy">${row('privacy-title', esc(c.privacyTitle), c.privacy.map((p) => `<p>${esc(p)}</p>`).join('\n        '))}</div>`;
-  },
-};
+  const body = `<div class="ct reveal">${links}${form}</div>
+      <div id="privacy" class="privacy reveal"><h2 class="sub">${esc(c.privacyTitle)}</h2>${c.privacy.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`;
+  return sectionWrap({ id: 'contact', title: esc(t.nav.contact), body, home });
+}
+
+const sections = { projects: secProjects, education: secEducation, activities: secActivities, plans: secPlans, contact: secContact };
+
+function homeBody({ t, site }) {
+  const h = t.home;
+  const stats = h.stats.map((s) => `<div><b data-count="${s.n}">${s.n}</b><span>${esc(s.label)}</span></div>`).join('');
+  return `
+  <section class="hero">
+    <div class="col">
+      <p class="k">${esc(h.heroLine)}</p>
+      <h1>${esc(t.name)}</h1>
+      <p class="role">${esc(h.rolePrefix)} <b class="role-word" data-roles="${esc(JSON.stringify(h.roles))}">${esc(h.roles[0])}</b></p>
+      <p class="lead hero-lead">${esc(h.lead)}</p>
+      <div class="btns"><a class="btn primary" href="contact.html">${esc(h.ctaContact)}</a><a class="btn" href="projects.html">${esc(h.ctaProjects)}</a></div>
+    </div>
+  </section>
+  <section class="stats" aria-label="${esc(h.statsLabel)}">${stats}</section>
+  ${['projects', 'education', 'activities', 'plans', 'contact'].map((k) => sections[k]({ t, site, home: true })).join('')}`;
+}
+
+function innerBody({ t, site, slug }) {
+  const lead = { education: t.education.lead, activities: t.activities.lead, projects: t.projects.lead, plans: t.plans.lead, contact: t.contact.lead }[slug];
+  return `
+  <section class="page-hero">
+    <div class="col"><h1>${esc(t.nav[slug])}</h1><p class="lead">${esc(lead)}</p></div>
+  </section>
+  ${sections[slug]({ t, site, home: false })}`;
+}
 
 function page({ lang, t, site, slug }) {
   const m = t.meta[slug];
   return `${head({ lang, title: m.title, description: m.description, assets: '../assets/', extra: alternates(site, slug, '../') })}
 <body>
 ${header({ lang, t, site, slug })}
-<main id="main" class="wrap" tabindex="-1">${bodies[slug]({ t, site })}
+<main id="main" tabindex="-1">${slug === 'index' ? homeBody({ t, site }) : innerBody({ t, site, slug })}
 </main>
 ${footer({ t, site })}
 </body>
@@ -240,15 +247,15 @@ ${footer({ t, site })}
 // Root language chooser: works without JavaScript; main.js redirects to a saved language.
 function root({ site, all }) {
   const choices = site.languages.map((l) => `
-      <li><a href="${l.code}/index.html" hreflang="${l.code}" lang="${l.code}" data-lang="${l.code}">${esc(l.name)}</a>
-        <p lang="${l.code}">${esc(all[l.code].root.greeting)}</p></li>`).join('');
+      <li><a class="choice" href="${l.code}/index.html" hreflang="${l.code}" lang="${l.code}" data-lang="${l.code}"><b>${esc(l.name)}</b><span>${esc(all[l.code].root.greeting)}</span></a></li>`).join('');
   return `${head({ lang: 'kk', title: `${all.en.name} — ${all.kk.name}`, description: all.en.meta.index.description, assets: 'assets/', extra: alternates(site, 'index', '') })}
 <body class="solo">
 <main id="main" class="solo-main">
-  <div class="sky"><div class="wrap"><h1 class="hero-name"><span lang="kk">${esc(all.kk.name)}</span><span lang="en">${esc(all.en.name)}</span></h1></div></div>
-  <div class="scene">${scene({ withRoute: false })}</div>
-  <div class="wrap"><ul class="choices">${choices}
-  </ul></div>
+  <div class="col">
+    <h1><span lang="kk">${esc(all.kk.name)}</span><span lang="en">${esc(all.en.name)}</span></h1>
+    <ul class="choices">${choices}
+    </ul>
+  </div>
 </main>
 </body>
 </html>
@@ -259,16 +266,17 @@ function root({ site, all }) {
 function notFound({ site, all }) {
   const blocks = site.languages.map((l) => {
     const t = all[l.code];
-    return `<li lang="${l.code}"><h2>${esc(t.notFound.title)}</h2>
-      <p>${esc(t.notFound.text)} <a href="/${l.code}/index.html">${esc(t.nav.index)}</a></p></li>`;
+    return `<li lang="${l.code}"><a class="choice" href="/${l.code}/index.html"><b>${esc(t.notFound.title)}</b><span>${esc(t.notFound.text)} ${esc(t.nav.index)}</span></a></li>`;
   }).join('\n    ');
   return `${head({ lang: 'en', title: `404 — ${all.en.notFound.title}`, description: all.en.notFound.text, assets: '/assets/' })}
 <body class="solo">
 <main id="main" class="solo-main">
-  <div class="sky"><div class="wrap"><h1 class="hero-name">404</h1></div>${ridge()}</div>
-  <div class="wrap"><ul class="choices">
+  <div class="col">
+    <h1>404</h1>
+    <ul class="choices">
     ${blocks}
-  </ul></div>
+    </ul>
+  </div>
 </main>
 </body>
 </html>

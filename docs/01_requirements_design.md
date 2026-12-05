@@ -115,7 +115,7 @@
 | B-07 | Root language memory, 404 page | FR-09, FR-12 | Should | 2 |
 | B-08 | Accessibility and responsive fixes from testing | NFR-01, NFR-03 | Must | 2 |
 | B-09 | Agentic code review and corrections | T7 | Must | 2 |
-| B-10 | Animations (reveal on scroll, reduced-motion safe) | — | Could | 2 |
+| B-10 | Animations and extras: role line, counting stats, timeline fill, IELTS ring, theme switch, copy e-mail, back-to-top (reduced-motion safe) | DD-04 | Could | 2 |
 | B-11 | Final deployment, release tag, reflection | T8 | Must | 2 |
 | B-12 | Additional language (e.g. Turkish) | — | Won't (this release) | — |
 
@@ -155,7 +155,7 @@
 | Privacy statement | Contact | ✔ | ✔ | ✔ | Written for this site |
 | Icons (GitHub, LinkedIn, e-mail, menu) | All | — | — | — | Simple inline SVG drawn for this project; no logos copied |
 | Favicon "DS" monogram | All | — | — | — | Created for this project |
-| Fonts | All | — | — | — | Literata and Golos Text, SIL OFL 1.1, self-hosted |
+| Fonts | All | — | — | — | Inter, SIL OFL 1.1, self-hosted |
 | Photographs | — | — | — | — | **None used** in this release |
 
 No photographs, certificates or third-party images are published, so no external ownership needs clearing. FC Barcelona is mentioned only by name; no club logo is used.
@@ -212,24 +212,33 @@ Source: `docs/diagrams/sitemap.mmd`. The six main pages exist under `/kk/`, `/ru
 
 ### 3.2 Low-fidelity wireframes
 
-**Desktop (≥ 900 px)**
+**Desktop (≥ 900 px), Home — final design F**
 ```
 +--------------------------------------------------------------------+
-| [Skip to content]                                                  |
-| DS  Danial Skabekov    Home Education Activities Projects Plans    |
-|                        Contact                    [ҚАЗ|РУС|ENG]    |
+| Danial Skabekov   Home Education Activities Projects Plans Contact |
+|                                          [ҚАЗ|РУС|ENG] (☼)         |
 +--------------------------------------------------------------------+
-|  H1  Page title                                                    |
-|  Short lead paragraph                                              |
-|                                                                    |
-|  +-------------------+  +-------------------+  +-----------------+ |
-|  | Card: heading     |  | Card: heading     |  | Card: heading   | |
-|  | text              |  | text              |  | text            | |
-|  | [link →]          |  | [link →]          |  | [link →]        | |
-|  +-------------------+  +-------------------+  +-----------------+ |
-|                                                                    |
+|                 Information Systems · KBTU · Almaty                |
+|                        DANIAL SKABEKOV                             |
+|                  I  <build web apps / solve ...>                   |
+|                  short intro paragraph                             |
+|              [ Get in touch ]   [ See projects ]                   |
++----------------+----------------+----------------+-----------------+
+|  3 year        |  21 subjects   |  2 projects    |  3 languages    |
++----------------+----------------+----------------+-----------------+
+|  Projects                                                          |
+|  +------------------------+-------------------------------------+  |
+|  | [app preview drawing]  | Team project · Reading tracker      |  |
+|  |                        | Librarium  text  [chips] GitHub ›   |  |
+|  +------------------------+-------------------------------------+  |
+|  (AlmaPass card, same layout)                                      |
+|  Education  [KBTU card] [School card]           All 21 subjects ›  |
+|  Activities  o 2026 Decentrathon  o 2019 Pushkin  o 2018 "Second"  |
+|              [Barça] [Algorithms] [Cinema] [Reading]               |
+|  Plans   (ring 7.5)  Master's degree abroad                        |
+|  Contact [e-mail  Copy] [LinkedIn] [GitHub]      Write a message › |
 +--------------------------------------------------------------------+
-| © 2026 Danial Skabekov · Privacy · GitHub · LinkedIn               |
+| footer: © · Privacy · GitHub · LinkedIn                    (↑ top) |
 +--------------------------------------------------------------------+
 ```
 
@@ -286,12 +295,16 @@ Source: `docs/diagrams/sitemap.mmd`. The six main pages exist under `/kk/`, `/ru
 *Chosen because:* the free host restricts outgoing mail; no visitor data is stored or processed on the server; no SMTP password/secret is needed; no spam-bot endpoint to protect.
 *Trade-off:* the visitor needs an e-mail app or webmail handler; the site cannot confirm delivery. Mitigated by also showing the e-mail address as plain text with a copy-friendly link.
 
-**DD-03 — Plain CSS (no framework) with two self-hosted typefaces.**
-*Alternatives:* Bootstrap or Tailwind via CDN; system fonts only; Google Fonts CDN.
-*Chosen:* hand-written CSS with custom properties, and two SIL-OFL typefaces served from the site itself — Literata (headings) and Golos Text (body).
-*Why:* the first version used system fonts and a card layout, which looked like a generic template. The redesign gives the site its own identity (a "book page" layout matching the owner's interest in reading, recitation and language). Self-hosting avoids third-party requests (NFR-04, NFR-05).
-*Verification:* every candidate font was checked with fontTools for the Kazakh letters ә ғ қ ң ө ұ ү һ і. **Unbounded** (first choice for headings) and **Manrope** were rejected because they lack them; Literata and Golos Text pass.
-*Trade-off:* first visit to a Kazakh page grows from ~25 KB to ~160 KB (fonts are cached for later pages), so NFR-06 was relaxed from 150 KB to 200 KB.
+**DD-03 — Plain CSS (no framework) with one self-hosted typeface, Inter.**
+*Alternatives:* Bootstrap or Tailwind via CDN; system fonts only; Google Fonts CDN; other typefaces.
+*Chosen:* hand-written CSS with custom properties and Inter (SIL OFL 1.1) served from the site itself.
+*Why:* the owner asked for a calm, Apple-like look; Inter gives that on every device (system fonts differ between Windows, Android and Apple). Self-hosting avoids third-party requests (NFR-04, NFR-05).
+*Verification:* every candidate font was checked with fontTools for the Kazakh letters ә ғ қ ң ө ұ ү һ і. Rejected for missing letters: **Unbounded**, **Manrope**, **JetBrains Mono**, **Martian Mono**; Space Mono and Xanh Mono have no Cyrillic at all. Inter, Golos Text, Literata, IBM Plex Mono, Fira Code and PT Mono pass.
+*Trade-off:* first visit downloads ~95 KB of fonts (cached afterwards). Measured first-visit weight: 126–135 KB per page, inside NFR-06 (≤ 200 KB).
+
+**DD-04 — Dark theme by default with a light-theme switch.**
+*Chosen because:* the owner chose a soft dark navy look; a switch keeps the site comfortable in bright light. The choice is stored in localStorage (try/catch) and applied before first paint to avoid a flash. Both themes pass the axe-core WCAG 2.1 AA scan (TC-12, TC-17).
+*Trade-off:* every colour is defined twice; contrast must be checked in both themes.
 
 ### 3.6 Reuse and licences
 
@@ -299,14 +312,25 @@ Source: `docs/diagrams/sitemap.mmd`. The six main pages exist under `/kk/`, `/ru
 |---|---|---|
 | Node.js runtime (build only) | Runs `build.js` | MIT (not shipped to visitors) |
 | Mermaid (diagram rendering, docs only) | Renders `.mmd` diagrams for the report | MIT |
-| Literata typeface (woff2 subsets, via Fontsource) | Headings | SIL Open Font License 1.1 — `src/assets/fonts/OFL-Literata.txt` |
-| Golos Text typeface (woff2 subsets, via Fontsource) | Body text | SIL Open Font License 1.1 — `src/assets/fonts/OFL-GolosText.txt` |
+| Inter typeface (woff2 subsets, via Fontsource) | All text | SIL Open Font License 1.1 — `src/assets/fonts/OFL-Inter.txt` |
 | Inline SVG icons | Drawn for this project | Project's MIT licence |
 | Website code (HTML/CSS/JS/build) | This repository | MIT |
 | Website text content | Personal content | © 2026 Danial Skabekov, all rights reserved |
 
-No third-party code is delivered to visitors; the only reused assets are the two OFL fonts, served from the site's own domain.
+No third-party code is delivered to visitors; the only reused asset is the OFL font Inter, served from the site's own domain.
 
-### 3.7 Visual concept (iteration 1, redesign v2)
-**"The route."** The home page is an illustrated Kazakh landscape (Karatau-like ridges, ochre steppe, rising sun) with a dotted path and three ordered stops — Taraz (school) → Almaty (KBTU) → abroad (master's, next step) — telling the owner's real story. The labels under the picture are an HTML ordered list (translated, readable by screen readers); the SVG itself is decorative (`aria-hidden`). Inner pages open under the same sky and close it with a ridge, so every page belongs to the same place. Dark mode is the same scene at night: the sun becomes a moon and stars appear. Motion: one sequence on the home page only (name settles, route draws, stops appear), disabled under `prefers-reduced-motion`.
-*Rejected in review:* card grid, all-caps eyebrow labels, arrows on links, "01/02" numbering for non-sequences and fade-in on every section — all generic template patterns.
+### 3.7 Visual design and how it was chosen (iteration 1)
+The visual design went through several rounds with the owner. Each variant was built as a working page, reviewed and either rejected or refined:
+
+| Round | Variant | Owner feedback | Result |
+|---|---|---|---|
+| 1 | Generic cards, system fonts (first AI output) | "Can we change the design?" | Rejected: looked like a template |
+| 2 | "Book page": serif headings in a margin column | "Make it creative" | Rejected |
+| 3 | "The route": illustrated Taraz → Almaty → abroad landscape | "I don't like this variant" | Rejected |
+| 4 | Questionnaire (mood, colour, type, home focus) → A Terminal, B Opening credits, C Graph | "Too gimmicky" (second questionnaire) | Rejected |
+| 5 | D Bento grid, soft navy, Apple-style | "Looks messy" → tidied → "I don't like bento, I need top to bottom" | Rejected |
+| 6 | E Top-to-bottom single column | "Boring, not many features" | Refined into F |
+| 7 | **F Top-to-bottom with features** | "Design completed" | **Accepted** |
+
+**Final design (F).** One calm column read from top to bottom, soft navy (or light) background, Inter. Home: large name with a role line that cycles through what the owner does; a stats strip that counts up (3rd year, 21 subjects, 2 team projects, 3 languages); project showcase cards with small drawn app previews; education cards; a timeline of achievements that fills as you scroll; hobbies with icons; an IELTS ring filled to 7.5/9; contact links with a copy-e-mail button. Inner pages repeat the same sections in full (all 21 subjects in an accordion, the contact form and privacy statement). Site-wide: sticky header with current page marked, reading-progress bar, theme switch, back-to-top button.
+**Motion rules:** each animation answers scrolling or a click, or happens once on load; all of it is switched off under `prefers-reduced-motion`, and all content is visible without JavaScript.

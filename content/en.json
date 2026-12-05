@@ -7,7 +7,10 @@
     "langLabel": "Choose language",
     "newTab": "opens in a new tab",
     "footerContent": "Text content © {year} Danial Skabekov. Website code under the MIT licence.",
-    "footerPrivacy": "Privacy"
+    "footerPrivacy": "Privacy",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
+    "toTop": "Back to top"
   },
   "nav": {
     "index": "Home",
@@ -45,44 +48,43 @@
   },
   "home": {
     "lead": "I am a third-year Information Systems student at Kazakh-British Technical University (KBTU) in Almaty. I build web applications, solve algorithmic problems and like turning ideas into working products. My next goal is a master's degree abroad.",
-    "glanceTitle": "At a glance",
-    "glance": [
+    "heroLine": "Information Systems · KBTU · Almaty",
+    "rolePrefix": "I",
+    "roles": [
+      "build web apps",
+      "solve algorithmic problems",
+      "check Kazakh localisation",
+      "study Information Systems",
+      "aim for a master's abroad"
+    ],
+    "ctaContact": "Get in touch",
+    "ctaProjects": "See projects",
+    "statsLabel": "In numbers",
+    "stats": [
       {
-        "label": "Studying",
-        "text": "Information Systems, KBTU, 3rd year"
+        "n": 3,
+        "label": "year at KBTU"
       },
       {
-        "label": "Building",
-        "text": "Web apps with Angular and Django"
+        "n": 21,
+        "label": "subjects completed"
       },
       {
-        "label": "Preparing",
-        "text": "IELTS 7.5 and a master's degree abroad"
+        "n": 2,
+        "label": "team projects"
+      },
+      {
+        "n": 3,
+        "label": "languages on this site"
       }
     ],
-    "sectionsTitle": "On this site",
-    "cards": {
-      "education": "University, school and the subjects I have completed.",
-      "activities": "Hobbies, achievements and life outside lectures.",
-      "projects": "Librarium and AlmaPass, with links to the code.",
-      "plans": "Where I want to go next.",
-      "contact": "How to reach me, and a short privacy note."
-    },
-    "journeyTitle": "My route",
-    "journey": [
-      {
-        "place": "Taraz",
-        "note": "School-gymnasium"
-      },
-      {
-        "place": "Almaty",
-        "note": "KBTU, Information Systems"
-      },
-      {
-        "place": "Abroad",
-        "note": "Master's degree — next step"
-      }
-    ]
+    "more": {
+      "education": "All 21 subjects",
+      "activities": "More about activities",
+      "projects": "Project details",
+      "plans": "More about plans",
+      "contact": "Write a message"
+    }
   },
   "education": {
     "lead": "My studies so far — from school in Taraz to Information Systems at KBTU.",
@@ -211,7 +213,9 @@
       "Cybersecurity Fundamentals",
       "Business Fundamentals for Information Systems",
       "Fundamentals of Information Systems"
-    ]
+    ],
+    "nowLabel": "Now · 3rd year",
+    "accHint": "Tap a group to open it."
   },
   "activities": {
     "lead": "What I do outside lectures — and a few things I am proud of.",
@@ -242,7 +246,8 @@
         "meta": "2018",
         "text": "Played a supporting role in the short film \"Second\"."
       }
-    ]
+    ],
+    "hobbiesLabel": "Hobbies"
   },
   "projects": {
     "lead": "Projects I have worked on. The source code is public on GitHub.",
@@ -257,6 +262,10 @@
         "type": "Team project",
         "text": "A platform that brings Almaty city events together in one catalogue. Visitors check in with a QR code and receive NFT rewards (ERC-721 on the Polygon Amoy test network); loyalty levels unlock discounts. The interface is available in English, Russian and Kazakh."
       }
+    },
+    "kinds": {
+      "librarium": "Reading tracker",
+      "almapass": "Almaty city events"
     }
   },
   "plans": {
@@ -270,7 +279,8 @@
         "title": "IELTS 7.5",
         "text": "My target is an overall IELTS band score of 7.5, to meet the English requirements of international master's programmes."
       }
-    ]
+    ],
+    "ringLabel": "IELTS target: 7.5 out of 9"
   },
   "contact": {
     "lead": "The best way to reach me is by e-mail or LinkedIn.",
@@ -288,9 +298,12 @@
     "privacyTitle": "Privacy",
     "privacy": [
       "This website publishes only information I chose to share: my education, interests, projects and professional contacts. It does not publish my phone number, home address, grades, ID numbers or documents.",
-      "The website itself sets no cookies and uses no analytics or third-party scripts. Your language choice is saved only in your own browser (localStorage). The hosting provider may set a technical cookie for its bot protection.",
+      "The website itself sets no cookies and uses no analytics or third-party scripts. Your language and theme choices are saved only in your own browser (localStorage). The hosting provider may set a technical cookie for its bot protection.",
       "The contact form sends nothing to a server: it only opens a draft in your own e-mail app."
-    ]
+    ],
+    "copy": "Copy",
+    "copied": "E-mail copied",
+    "copyFail": "Copy is blocked here, please select the address instead"
   },
   "notFound": {
     "title": "Page not found",

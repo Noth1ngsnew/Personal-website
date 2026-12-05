@@ -199,6 +199,29 @@ async def main():
                     unsafe.append(await a.get_attribute('href'))
         check('TC-14', 'External links use target=_blank with rel=noopener', not unsafe, ', '.join(unsafe))
 
+        # TC-16: theme switch — toggles, is remembered across pages, label updates
+        await page.goto(f'{base}/en/index.html')
+        await page.evaluate("localStorage.removeItem('theme')")
+        await page.goto(f'{base}/en/index.html')
+        before = await page.evaluate("document.documentElement.dataset.theme || 'dark'")
+        await page.click('.theme-toggle')
+        label = await page.get_attribute('.theme-toggle', 'aria-label')
+        await page.goto(f'{base}/kk/projects.html')
+        after = await page.evaluate("document.documentElement.dataset.theme || 'dark'")
+        check('TC-16', 'Theme switch: dark → light, remembered on the next page, label updates', before == 'dark' and after == 'light' and label == content['en']['ui']['themeToDark'], f'{before}->{after} {label}')
+
+        # TC-17: accessibility scan again in the light theme
+        if os.path.exists(AXE):
+            violations = []
+            for l in LANGS:
+                for s_ in PAGES:
+                    await page.goto(f'{base}/{l}/{s_}.html')
+                    await page.add_script_tag(content=axe_src)
+                    res = await page.evaluate("axe.run(document, {runOnly: ['wcag2a','wcag2aa','wcag21a','wcag21aa']})")
+                    violations += [f"{l}/{s_}: {v['id']}" for v in res['violations']]
+            check('TC-17', 'axe-core WCAG 2.1 AA scan in light theme: 0 violations', not violations, '; '.join(violations[:5]))
+            await page.evaluate("localStorage.removeItem('theme')")
+
         check('TC-15', 'No JavaScript errors during all tests', not js_errors, '; '.join(js_errors[:3]))
         await browser.close()
     if server:

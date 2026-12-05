@@ -1,45 +1,68 @@
 /* Personal website — client script (no dependencies).
-   Loaded in <head> without defer so the "js" class is set before first paint. */
+   Loaded in <head> without defer so the theme and "js" class apply before first paint.
+   Every feature is progressive enhancement: the pages work fully without JavaScript. */
 (function () {
   'use strict';
   var root = document.documentElement;
   root.classList.add('js');
 
-  var KEY = 'lang';
   var LANGS = ['kk', 'ru', 'en'];
+  function load(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
+  function save(key, val) { try { window.localStorage.setItem(key, val); } catch (e) { /* storage blocked */ } }
 
-  function getSavedLang() {
-    try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
-  }
-  function saveLang(code) {
-    try { window.localStorage.setItem(KEY, code); } catch (e) { /* storage blocked: ignore */ }
-  }
+  // Theme: dark by default, light if the visitor chose it before.
+  if (load('theme') === 'light') root.setAttribute('data-theme', 'light');
 
-  // FR-09: root page sends a returning visitor to the saved language.
-  // Only the root chooser loads the script as "assets/main.js" (language pages use "../", 404 uses "/").
+  // FR-09: the root chooser (the only page loading "assets/main.js") redirects to the saved language.
   var isRootChooser = document.currentScript && document.currentScript.getAttribute('src') === 'assets/main.js';
   if (isRootChooser) {
-    var saved = getSavedLang();
-    if (saved && LANGS.indexOf(saved) !== -1) {
-      location.replace(saved + '/index.html');
-      return;
-    }
+    var saved = load('lang');
+    if (saved && LANGS.indexOf(saved) !== -1) { location.replace(saved + '/index.html'); return; }
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    // Remember the language whenever a language link is used (also on the current page).
-    Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (a) {
-      a.addEventListener('click', function () { saveLang(a.getAttribute('data-lang')); });
-    });
-    var pageLang = root.getAttribute('lang');
-    // A visit to a language page counts as choosing that language (root chooser and 404 excluded).
-    if (LANGS.indexOf(pageLang) !== -1 && !document.querySelector('.root-main')) {
-      saveLang(pageLang);
-    }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  document.addEventListener('DOMContentLoaded', function () {
+    each('[data-lang]', function (a) { a.addEventListener('click', function () { save('lang', a.getAttribute('data-lang')); }); });
+    var pageLang = root.getAttribute('lang');
+    if (LANGS.indexOf(pageLang) !== -1 && !document.querySelector('.solo-main')) save('lang', pageLang);
+
+    initTheme();
     initMenu();
+    initRoles();
+    initReveal();
+    initScroll();
+    initCopy();
     initContactForm();
   });
+
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  var toastTimer;
+  function toast(text) {
+    var el = document.querySelector('.toast');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  function initTheme() {
+    var btn = document.querySelector('.theme-toggle');
+    if (!btn) return;
+    function label() {
+      var light = root.getAttribute('data-theme') === 'light';
+      btn.setAttribute('aria-label', btn.getAttribute(light ? 'data-dark' : 'data-light'));
+    }
+    label();
+    btn.addEventListener('click', function () {
+      var light = root.getAttribute('data-theme') === 'light';
+      if (light) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'light');
+      save('theme', light ? 'dark' : 'light');
+      label();
+    });
+  }
 
   function initMenu() {
     var btn = document.querySelector('.menu-toggle');
@@ -59,6 +82,82 @@
     });
   }
 
+  // Hero line "I ___" cycles through the roles from the content file.
+  function initRoles() {
+    var el = document.querySelector('.role-word');
+    if (!el || reduce) return;
+    var roles;
+    try { roles = JSON.parse(el.getAttribute('data-roles')); } catch (e) { return; }
+    var i = 0;
+    setInterval(function () {
+      el.classList.add('out');
+      setTimeout(function () { i = (i + 1) % roles.length; el.textContent = roles[i]; el.classList.remove('out'); }, 350);
+    }, 2600);
+  }
+
+  // Sections rise in; stats count up; the IELTS ring fills. Skipped entirely under reduced motion.
+  function initReveal() {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add('in');
+        io.unobserve(el);
+        if (el.hasAttribute('data-count')) countUp(el);
+      });
+    }, { threshold: 0.12 });
+    each('.reveal, [data-count]', function (el) { io.observe(el); });
+    root.classList.add('reveal-ready');
+  }
+
+  function countUp(el) {
+    var n = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var i = 0;
+    el.textContent = '0';
+    var t = setInterval(function () { i += 1; el.textContent = String(i); if (i >= n) clearInterval(t); }, Math.max(35, 600 / n));
+  }
+
+  // Reading progress bar, timeline fill, back-to-top button.
+  function initScroll() {
+    var bar = document.querySelector('.progress');
+    var tl = document.querySelector('.tl');
+    var top = document.querySelector('.to-top');
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+      if (tl) {
+        var r = tl.getBoundingClientRect();
+        var f = reduce ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.7 - r.top) / (r.height || 1)));
+        tl.style.setProperty('--fill', f.toFixed(3));
+      }
+      if (top) top.classList.toggle('show', h.scrollTop > 900);
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    if (top) top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      var main = document.getElementById('main');
+      if (main) main.focus({ preventScroll: true });
+    });
+  }
+
+  function initCopy() {
+    each('.copy', function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        var ok = function () { toast(btn.getAttribute('data-ok')); };
+        var fail = function () { toast(btn.getAttribute('data-fail')); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fail);
+        else fail();
+      });
+    });
+  }
+
   // FR-10: validate, then open a mailto: draft. Nothing is sent to a server.
   function initContactForm() {
     var form = document.getElementById('contact-form');
@@ -71,34 +170,19 @@
 
     function setError(field, text) {
       var err = document.getElementById(field.id + '-err');
-      if (text) {
-        field.setAttribute('aria-invalid', 'true');
-        err.textContent = text;
-        err.hidden = false;
-      } else {
-        field.removeAttribute('aria-invalid');
-        err.textContent = '';
-        err.hidden = true;
-      }
+      if (text) { field.setAttribute('aria-invalid', 'true'); err.textContent = text; err.hidden = false; }
+      else { field.removeAttribute('aria-invalid'); err.textContent = ''; err.hidden = true; }
     }
-
     function validate() {
-      var ok = true;
       var first = null;
-      if (!name.value.trim()) {
-        setError(name, form.getAttribute('data-err-name')); ok = false; first = first || name;
-      } else setError(name, '');
-      if (message.value.trim().length < min) {
-        setError(message, form.getAttribute('data-err-message')); ok = false; first = first || message;
-      } else setError(message, '');
+      if (!name.value.trim()) { setError(name, form.getAttribute('data-err-name')); first = first || name; } else setError(name, '');
+      if (message.value.trim().length < min) { setError(message, form.getAttribute('data-err-message')); first = first || message; } else setError(message, '');
       if (first) first.focus();
-      return ok;
+      return !first;
     }
-
     [name, message].forEach(function (f) {
       f.addEventListener('input', function () { if (f.getAttribute('aria-invalid')) validate(); });
     });
-
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       status.textContent = '';
