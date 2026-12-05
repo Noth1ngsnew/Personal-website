@@ -41,7 +41,7 @@ Testing was done at three levels:
 | L-11 | Browser compatibility | Site opens and works in the owner's **Safari (macOS)**; Chromium (Claude desktop built-in browser); Chrome (headless, TC-01…18) | Pass |
 | LH-1 | Performance, a11y, SEO | Lighthouse mobile, `/en/index.html`: Performance 98, Accessibility 100, Best Practices 100, SEO 100 | Pass |
 | LH-2 | Performance, a11y, SEO | Lighthouse mobile, `/kk/education.html`: 98 / 100 / 100 / 100 | Pass |
-| M-01 | Manual user test | Another person uses the live site (§6.4) | See §6.4 |
+| M-01 | Manual user test | A classmate used the live site in Chrome: language switch, form, theme; nothing broken or unclear (§6.4) | Pass |
 
 Firefox and WebKit could not be installed for automated runs because the download hosts are blocked in the test environment. This is recorded as a limitation (§8.4).
 
@@ -83,10 +83,24 @@ Firefox and WebKit could not be installed for automated runs because the downloa
 | D-10 | Applying CR-11 created a WCAG 2.5.3 Label-in-Name violation in Russian (TC-12/TC-17 failed) | Label starts with the visible word «Копировать» |
 | D-11 | TC-08 could never fail; it checked its own expected string (CR-04) | Script records the real link; the test compares it |
 | D-12 | Deployment: "FTP login failed" and "Control Panel unreachable" at InfinityFree (11:36–12:08) | Hosting outage; waited and retried; upload succeeded at 12:17 |
-| M-* | Findings of the manual user test | §6.4 |
+| M-* | Manual user test (§6.4): no defects reported | None needed |
 
 ## 6.4 Manual user testing with another person
-_To be completed with the tester's answer: who tested (e.g. "a classmate"), device and browser, what they did (language switch, phone menu, empty form, theme), what they reported, and what was changed._
+
+| Item | Record |
+|---|---|
+| Tester | A classmate (initials A. R.), not involved in the development; named only by initials in the public repository |
+| Date | 05.12.2026: request sent 12:50, answer received 13:03 |
+| Environment | Live site https://danialskabekov.freedev.app, laptop, Google Chrome |
+| Tasks given | 1) switch language ҚАЗ / РУС / ENG; 2) open the menu on a phone; 3) press "Open e-mail draft" in Contacts without filling the form; 4) press the sun (theme) button; then report what works, what does not and what is unclear |
+| Result | The site "works well", has "good features and design", and switching between languages is "perfectly implemented". The tester found nothing that did not work or was unclear. |
+| Defects found | None reported |
+| Gap and follow-up | The tester used a laptop, so task 2 (phone menu) was not done by a person. The phone menu is covered by TC-10 (automated) and L-10 (live site at 375 px). |
+| Corrections | None needed |
+
+![Request sent to the tester](../../evidence/04a_friend_test_request.png)
+
+![Tester's answer (13:03)](../../evidence/04b_friend_test_reply.png)
 
 ## 6.5 Security and dependability review
 
